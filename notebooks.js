@@ -1,4 +1,17 @@
 (() => {
+  const NB_LOGOS = {
+    Lenovo: "img/logos/lenovo.png",
+    HP: "img/logos/hp.png",
+    Apple: "img/logos/apple.png",
+    Dell: "img/logos/dell.png",
+    ASUS: "img/logos/asus.png",
+    Samsung: "img/logos/samsung.png",
+    Acer: "img/logos/acer.png",
+    MSI: "img/logos/msi.png",
+    EXO: "img/logos/exo.png",
+    Gigabyte: "img/logos/gigabyte.png"
+  };
+
   const NB_GROUPS = {
     Lenovo: [
       "IdeaPad 1 15AMN7","IdeaPad 1 15IAU7","IdeaPad 3 14ALC6","IdeaPad 3 15ITL6","IdeaPad 3 15IAU7","IdeaPad 3 15ABA7",
@@ -81,7 +94,7 @@
   };
 
   function slug(s) {
-    return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   }
 
   function makeMlListings(name, baseArs, brand) {
@@ -93,69 +106,60 @@
     ].sort((a, b) => a.priceArs - b.priceArs);
   }
 
-  function inferNotebook(brand, model) {
-    const m = model.toLowerCase();
-    const isGaming = /legion|loq|gaming|victus|omen|alienware|g15|g16|rog|tuf|nitro|predator|katana|raider|stealth|vector|cyborg|thin|sword|crosshair|pulse|aorus|g5|g6/.test(m);
-    const isPro = /pro|ultra|max|xps|zenbook|spectre|x1 carbon|dragonfly|aero|creator|prestige|summit|edge|studio/.test(m);
-    const isOled = /oled|zenbook|aero|galaxy book[345] pro|galaxy book[34] ultra/.test(m);
-    const isMiniLed = brand === "Apple" && /macbook pro 1[46]/.test(m);
-    const isBasic = brand === "EXO" || /ideapad 1|hp 240|hp 250|hp 255|aspire 3|extensa|chromebook|go /.test(m);
-    const hasHdd = /hp 250 g9|ideapad 3 15itl6|inspiron 15 3511/.test(m);
-
-    const priceArs = isGaming ? 1850000 : isPro ? 2050000 : isBasic ? 650000 : 1090000;
-    const ramGb = isGaming || isPro ? 16 : isBasic ? 8 : 16;
-    const storageGb = hasHdd ? 1000 : isGaming || isPro ? 1000 : isBasic ? 256 : 512;
-    const storageType = hasHdd ? "HDD" : "SSD";
-    const screenType = isOled ? "OLED" : isMiniLed ? "Mini-LED" : isBasic ? "LCD" : "IPS";
-    const batteryHours = brand === "Apple" ? 17 : isGaming ? 5 : isPro ? 12 : isBasic ? 7 : 9;
-    const processor =
-      brand === "Apple"
-        ? (m.includes("m5") ? "Apple M5" : m.includes("m4") ? "Apple M4" : m.includes("m3") ? "Apple M3" : m.includes("m2") ? "Apple M2" : "Apple M1")
-        : isGaming
-        ? "Intel Core i7 / Ryzen 7 H-Series"
-        : isPro
-        ? "Intel Core Ultra 7 / i7"
-        : isBasic
-        ? "Intel Core i3 / Celeron"
-        : "Intel Core i5 / Ryzen 5";
-
-    const id = `nb-${slug(brand)}-${slug(model)}`;
-    const fullName = m.startsWith(brand.toLowerCase()) ? model : `${brand} ${model}`;
-
-    return {
-      id,
-      type: "notebook",
-      brand,
-      model,
-      name: fullName,
-      year: /2026|m5/.test(m) ? 2026 : /2025|m4|book5/.test(m) ? 2025 : 2024,
-      priceArs,
-      international: brand === "Samsung" && /book[45]/.test(m),
-      refurbished: /2020|m1|g8|2021/.test(m),
-      ramGb,
-      storageGb,
-      storageType,
-      processor,
-      batteryHours,
-      screenType,
-      screenDetail: `${/13/.test(m) ? '13.3"' : /14/.test(m) ? '14"' : /16/.test(m) ? '16"' : /17|18/.test(m) ? '17.3"' : '15.6"'} ${screenType}`,
-      extras: isGaming ? "GPU dedicada · Teclado retroiluminado" : isPro ? "Chasis aluminio · Carga rápida" : "Wi-Fi · Garantía",
-      scores: {
-        oficina: isPro ? 95 : isGaming ? 86 : isBasic ? 72 : 85,
-        gaming: isGaming ? 92 : isPro ? 62 : isBasic ? 28 : 44,
-        bateria: brand === "Apple" ? 97 : isGaming ? 52 : isPro ? 86 : 74,
-        comodidad: brand === "Apple" ? 96 : isPro ? 92 : isGaming ? 64 : 82,
-        diseno: brand === "Apple" ? 97 : isPro ? 93 : isGaming ? 78 : 74
-      },
-      image: `img/notebooks/${id}.png`,
-      mlListings: makeMlListings(fullName, priceArs, brand)
-    };
-  }
-
+  const seenIds = new Set();
   const NOTEBOOKS = [];
+
   Object.entries(NB_GROUPS).forEach(([brand, models]) => {
-    models.forEach((model) => NOTEBOOKS.push(inferNotebook(brand, model)));
+    models.forEach((model) => {
+      const m = model.toLowerCase();
+      const isGaming = /legion|loq|gaming|victus|omen|alienware|g15|g16|rog|tuf|nitro|predator|katana|raider|stealth|vector|cyborg|thin|sword|crosshair|pulse|aorus|g5|g6/.test(m);
+      const isPro = /pro|ultra|max|xps|zenbook|spectre|x1 carbon|dragonfly|aero|creator|prestige|summit|edge|studio/.test(m);
+      const isOled = /oled|zenbook|aero|galaxy book[345] pro|galaxy book[34] ultra/.test(m);
+      const isMiniLed = brand === "Apple" && /macbook pro 1[46]/.test(m);
+      const isBasic = brand === "EXO" || /ideapad 1|hp 240|hp 250|hp 255|aspire 3|extensa|chromebook|go /.test(m);
+      const hasHdd = /hp 250 g9|ideapad 3 15itl6|inspiron 15 3511/.test(m);
+
+      let id = `nb-${slug(brand)}-${slug(model)}`;
+      if (seenIds.has(id)) id = `${id}-${seenIds.size + 1}`;
+      seenIds.add(id);
+
+      const fullName = m.startsWith(brand.toLowerCase()) ? model : `${brand} ${model}`;
+      const priceArs = isGaming ? 1850000 : isPro ? 2050000 : isBasic ? 650000 : 1090000;
+      const screenType = isOled ? "OLED" : isMiniLed ? "Mini-LED" : isBasic ? "LCD" : "IPS";
+
+      NOTEBOOKS.push({
+        id,
+        type: "notebook",
+        brand,
+        brandLogo: NB_LOGOS[brand] || "",
+        model,
+        name: fullName,
+        year: /2026|m5/.test(m) ? 2026 : /2025|m4|book5/.test(m) ? 2025 : 2024,
+        priceArs,
+        international: brand === "Samsung" && /book[45]/.test(m),
+        refurbished: /2020|m1|g8|2021/.test(m),
+        ramGb: isGaming || isPro ? 16 : isBasic ? 8 : 16,
+        storageGb: hasHdd ? 1000 : isGaming || isPro ? 1000 : isBasic ? 256 : 512,
+        storageType: hasHdd ? "HDD" : "SSD",
+        processor: brand === "Apple" ? (m.includes("m5") ? "Apple M5" : m.includes("m4") ? "Apple M4" : m.includes("m3") ? "Apple M3" : m.includes("m2") ? "Apple M2" : "Apple M1") : isGaming ? "Intel Core i7 / Ryzen 7 H-Series" : isPro ? "Intel Core Ultra 7 / i7" : isBasic ? "Intel Core i3 / Celeron" : "Intel Core i5 / Ryzen 5",
+        batteryHours: brand === "Apple" ? 17 : isGaming ? 5 : isPro ? 12 : isBasic ? 7 : 9,
+        screenType,
+        screenDetail: `${/13/.test(m) ? '13.3"' : /14/.test(m) ? '14"' : /16/.test(m) ? '16"' : /17|18/.test(m) ? '17.3"' : '15.6"'} ${screenType}`,
+        extras: isGaming ? "GPU dedicada · Teclado retroiluminado" : isPro ? "Chasis aluminio · Carga rápida" : "Wi-Fi · Garantía",
+        scores: {
+          oficina: isPro ? 95 : isGaming ? 86 : isBasic ? 72 : 85,
+          gaming: isGaming ? 92 : isPro ? 62 : isBasic ? 28 : 44,
+          bateria: brand === "Apple" ? 97 : isGaming ? 52 : isPro ? 86 : 74,
+          comodidad: brand === "Apple" ? 96 : isPro ? 92 : isGaming ? 64 : 82,
+          diseno: brand === "Apple" ? 97 : isPro ? 93 : isGaming ? 78 : 74,
+          barato: isBasic ? 95 : isGaming || isPro ? 40 : 72
+        },
+        image: `img/notebooks/${id}.png`,
+        mlListings: makeMlListings(fullName, priceArs, brand)
+      });
+    });
   });
 
+  window.NB_LOGOS = NB_LOGOS;
   window.NOTEBOOKS = NOTEBOOKS;
 })();
