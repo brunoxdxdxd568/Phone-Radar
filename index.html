@@ -1,558 +1,1959 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Phone Radar</title>
-  <style>
-    :root {
-      --bg: #f6f7f9;
-      --surface: #ffffff;
-      --ink: #111827;
-      --muted: #6b7280;
-      --line: #d1d5db;
-      --line-soft: #e5e7eb;
-      --radius: 16px;
-      --shadow: 0 6px 20px rgba(17, 24, 39, 0.06);
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+
+<title>Phone Radar | Encontrá tu próximo dispositivo</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,700&display=swap');
+
+:root {
+    --green: #155b32;
+    --green-dark: #103f25;
+    --green-light: #eaf2ec;
+    --black: #171717;
+    --gray: #777;
+    --light: #f5f6f5;
+    --border: #e7e9e7;
+    --white: #fff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--white);
+    color: var(--black);
+    font-family: 'Barlow Condensed', sans-serif;
+    min-height: 100vh;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* HEADER */
+
+header {
+    height: 76px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    background: rgba(255,255,255,.97);
+    z-index: 100;
+}
+
+.logo {
+    font-size: 35px;
+    font-weight: 900;
+    letter-spacing: -1.8px;
+    color: #111;
+}
+
+.logo span {
+    color: var(--green);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 700;
+    margin-left: 4px;
+}
+
+.home-button {
+    position: absolute;
+    right: 30px;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--border);
+    background: white;
+    border-radius: 12px;
+    color: var(--green);
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    transition: .2s;
+}
+
+.home-button:hover {
+    background: var(--green);
+    color: white;
+}
+
+/* LAYOUT */
+
+.layout {
+    display: grid;
+    grid-template-columns: 255px minmax(0, 1fr);
+    min-height: calc(100vh - 76px);
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    border-right: 1px solid var(--border);
+    padding: 24px 19px;
+    background: #fff;
+}
+
+.side-search {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.side-search input {
+    width: 100%;
+    height: 45px;
+    border: 1px solid #dfe4df;
+    border-radius: 25px;
+    padding: 0 42px 0 15px;
+    outline: none;
+    font-size: 17px;
+}
+
+.side-search input:focus {
+    border-color: var(--green);
+}
+
+.search-icon {
+    position: absolute;
+    right: 15px;
+    top: 11px;
+    color: var(--green);
+    font-size: 19px;
+}
+
+.side-title {
+    color: var(--green);
+    font-size: 22px;
+    font-weight: 800;
+    margin: 22px 0 10px;
+}
+
+.brand-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px 8px;
+}
+
+.brand-list button {
+    background: transparent;
+    border: none;
+    border-radius: 7px;
+    text-align: left;
+    padding: 4px 5px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--green-dark);
+    font-size: 19px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.brand-list button:hover,
+.brand-list button.active {
+    background: var(--green-light);
+    color: var(--green);
+}
+
+.brand-list img {
+    width: 23px;
+    height: 23px;
+    object-fit: contain;
+}
+
+.market-link {
+    margin-top: 27px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    background: #f5f5f5;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 19px;
+    font-weight: 800;
+    color: #333;
+    transition: .2s;
+}
+
+.market-link:hover {
+    background: var(--green-light);
+}
+
+.market-link img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+/* MAIN */
+
+main {
+    min-width: 0;
+    padding: 26px 30px 60px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 17px;
+}
+
+.section-heading h2 {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.section-heading p {
+    font-size: 15px;
+    color: var(--gray);
+}
+
+/* TOP 5 */
+
+.popular-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 31px;
+}
+
+.popular-card {
+    min-width: 0;
+    height: 220px;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    overflow: hidden;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    transition: .2s;
+    cursor: pointer;
+}
+
+.popular-card:hover {
+    border-color: var(--green);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,.06);
+}
+
+.popular-image {
+    height: 145px;
+    width: 100%;
+    padding: 12px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.popular-image img {
+    max-width: 100%;
+    max-height: 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.popular-info {
+    padding: 9px 12px;
+    border-top: 1px solid var(--border);
+}
+
+.popular-info h3 {
+    font-size: 17px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.popular-info p {
+    color: var(--green);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+/* SMART SEARCH */
+
+.smart-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 18px;
+}
+
+.smart-card {
+    min-height: 150px;
+    padding: 23px 27px;
+    border: 1px solid #dfe7e0;
+    border-radius: 18px;
+    background: white;
+    text-align: left;
+    transition: .2s;
+    position: relative;
+    overflow: hidden;
+}
+
+.smart-card:hover {
+    border-color: var(--green);
+    background: #fbfdfb;
+    transform: translateY(-2px);
+}
+
+.new-label {
+    color: var(--green);
+    font-size: 22px;
+    font-weight: 900;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.smart-card h2 {
+    color: var(--green-dark);
+    font-size: 26px;
+    line-height: 1.15;
+    font-weight: 800;
+    max-width: 300px;
+}
+
+.smart-card p {
+    margin-top: 7px;
+    color: var(--gray);
+    font-size: 15px;
+}
+
+/* QUICK LINKS */
+
+.quick-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 36px;
+}
+
+.quick-button {
+    height: 65px;
+    border: 1px solid var(--border);
+    background: white;
+    border-radius: 16px;
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--green-dark);
+    transition: .2s;
+}
+
+.quick-button:hover {
+    background: var(--green);
+    color: white;
+}
+
+/* GENERAL SECTIONS */
+
+.content-section {
+    margin-top: 38px;
+    scroll-margin-top: 95px;
+}
+
+.content-section h2 {
+    font-size: 28px;
+    font-weight: 900;
+    margin-bottom: 7px;
+}
+
+.content-section .subtitle {
+    color: var(--gray);
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+.empty-state {
+    border: 1px dashed #d6ded7;
+    border-radius: 14px;
+    padding: 28px 15px;
+    text-align: center;
+    color: #777;
+    font-size: 18px;
+}
+
+/* CATALOG */
+
+.catalog-section {
+    display: none;
+    margin-top: 25px;
+}
+
+.catalog-section.visible {
+    display: block;
+}
+
+.catalog-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 17px 0;
+}
+
+.catalog-toolbar input,
+.catalog-toolbar select {
+    min-height: 41px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: white;
+    outline: none;
+    font-size: 16px;
+}
+
+.catalog-toolbar input {
+    flex: 1;
+    min-width: 180px;
+}
+
+.catalog-toolbar input:focus,
+.catalog-toolbar select:focus {
+    border-color: var(--green);
+}
+
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.device-card {
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    overflow: hidden;
+    background: white;
+    transition: .2s;
+    cursor: pointer;
+}
+
+.device-card:hover {
+    border-color: var(--green);
+    transform: translateY(-2px);
+}
+
+.device-image {
+    height: 165px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.device-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.device-info {
+    border-top: 1px solid var(--border);
+    padding: 12px;
+}
+
+.device-info h3 {
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.device-info p {
+    color: var(--gray);
+    font-size: 15px;
+    margin-top: 3px;
+}
+
+.device-price {
+    color: var(--green);
+    font-weight: 800;
+    font-size: 18px;
+    margin-top: 9px;
+}
+
+.device-score {
+    display: inline-block;
+    background: var(--green-light);
+    color: var(--green);
+    border-radius: 6px;
+    padding: 3px 7px;
+    font-size: 14px;
+    font-weight: 800;
+    margin-top: 7px;
+}
+
+/* MODAL */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.55);
+    z-index: 500;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+}
+
+.modal.open {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    width: 100%;
+    max-width: 780px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 18px;
+    padding: 25px;
+    position: relative;
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 17px;
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 50%;
+    background: #f1f1f1;
+    font-size: 22px;
+}
+
+.modal-device {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 25px;
+    margin-top: 15px;
+}
+
+.modal-device img {
+    width: 100%;
+    height: 230px;
+    object-fit: contain;
+}
+
+.modal-device h2 {
+    font-size: 29px;
+    margin-bottom: 8px;
+}
+
+.modal-device p {
+    font-size: 17px;
+    margin: 5px 0;
+    color: #555;
+}
+
+.modal-price {
+    color: var(--green);
+    font-size: 23px;
+    font-weight: 900;
+    margin-top: 12px;
+}
+
+.market-publications {
+    margin-top: 25px;
+    border-top: 1px solid var(--border);
+    padding-top: 17px;
+}
+
+.market-publications h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.publication {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 17px;
+}
+
+.publication strong {
+    color: var(--green);
+}
+
+.publication a {
+    color: var(--green);
+    font-weight: 800;
+}
+
+/* COMPARATOR */
+
+.comparator-box {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-top: 18px;
+}
+
+.comparator-controls {
+    padding: 17px;
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.comparator-controls select {
+    min-width: 0;
+    padding: 11px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+}
+
+.primary-button {
+    background: var(--green);
+    color: white;
+    border: none;
+    padding: 10px 19px;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.primary-button:hover {
+    background: var(--green-dark);
+}
+
+.comparison-result {
+    padding: 18px;
+    overflow-x: auto;
+}
+
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 400px;
+    font-size: 17px;
+}
+
+.comparison-table th,
+.comparison-table td {
+    border-bottom: 1px solid var(--border);
+    padding: 12px;
+    text-align: center;
+}
+
+.comparison-table th:first-child,
+.comparison-table td:first-child {
+    text-align: left;
+    font-weight: 800;
+}
+
+.winner {
+    color: var(--green);
+    font-weight: 900;
+}
+
+.comparison-verdict {
+    padding: 17px;
+    background: #f7f8f7;
+    font-size: 19px;
+    font-weight: 800;
+    margin-top: 15px;
+    border-radius: 10px;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--border);
+    margin-top: 55px;
+    padding: 25px;
+    text-align: center;
+    color: #888;
+    font-size: 15px;
+}
+
+footer strong {
+    color: var(--green);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1100px) {
+    .layout {
+        grid-template-columns: 220px minmax(0,1fr);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.4; }
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes popIn { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
 
-    header { background: var(--surface); border-bottom: 1.5px solid var(--ink); position: sticky; top: 0; z-index: 40; }
-    .header-inner { max-width: 1260px; margin: 0 auto; padding: 10px 18px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; }
-    .brand-title { grid-column: 2; font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; cursor: pointer; display: flex; align-items: center; gap: 6px; user-select: none; }
-    .radar-italic { font-family: Georgia, serif; font-style: italic; font-weight: 700; }
-    .home-btn { grid-column: 3; justify-self: end; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 6px 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; font-size: 0.85rem; font-weight: 600; }
-    .home-btn:hover { border-color: var(--ink); }
+    main {
+        padding: 22px 18px;
+    }
 
-    .shell { max-width: 1260px; margin: 0 auto; padding: 18px; display: grid; grid-template-columns: 270px 1fr; gap: 20px; align-items: start; }
-    @media (max-width: 920px) { .shell { grid-template-columns: 1fr; } }
+    .catalog-grid {
+        grid-template-columns: repeat(3, minmax(0,1fr));
+    }
+}
 
-    .sidebar { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); position: sticky; top: 72px; }
-    .search-box { position: relative; margin-bottom: 14px; }
-    .search-box input { width: 100%; padding: 9px 34px 9px 12px; border-radius: 999px; border: 1.5px solid var(--ink); font-size: 0.9rem; outline: none; background: #fff; }
-    .search-box svg { position: absolute; right: 11px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--muted); }
-    .side-title { font-size: 0.95rem; font-weight: 800; margin: 12px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--line-soft); }
-    .brand-list-1col { display: flex; flex-direction: column; gap: 6px; }
-    .brand-list-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .brand-btn { border: 1px solid var(--line-soft); background: #fff; border-radius: 10px; padding: 6px 8px; font-size: 0.84rem; font-weight: 600; display: flex; align-items: center; gap: 7px; cursor: pointer; text-align: left; }
-    .brand-btn:hover { border-color: var(--ink); }
-    .brand-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
-    .brand-logo-img { width: 16px; height: 16px; object-fit: contain; border-radius: 3px; background: #fff; flex-shrink: 0; }
+@media(max-width: 750px) {
+    header {
+        height: 65px;
+    }
 
-    .ml-side-btn { margin-top: 14px; width: 100%; padding: 9px 12px; border-radius: 12px; border: 1.5px solid var(--ink); background: #fff; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; gap: 8px; }
-    .ml-side-btn:hover { background: var(--ink); color: #fff; }
+    .logo {
+        font-size: 29px;
+    }
 
-    .main-col { display: flex; flex-direction: column; gap: 18px; }
-    .top5-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
-    @media (max-width: 1100px) { .top5-grid { grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); } }
-    .top-card { background: #fff; border: 1.5px solid var(--ink); border-radius: 22px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; transition: transform 0.2s; }
-    .top-card:hover { transform: translateY(-3px); }
-    .top-card .img-wrap { background: #fff; height: 125px; display: flex; align-items: center; justify-content: center; padding: 8px; border-bottom: 1px solid var(--line-soft); }
-    .top-card .img-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
-    .top-card .meta { padding: 8px 10px 10px; text-align: center; }
-    .top-card .t-name { font-size: 0.8rem; font-weight: 700; }
-    .top-card .t-price { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .layout {
+        display: block;
+    }
 
-    .sketch-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    @media (max-width: 720px) { .sketch-row-2 { grid-template-columns: 1fr; } }
-    .big-cta { background: #fff; border: 1.5px solid var(--ink); border-radius: 20px; padding: 20px; cursor: pointer; text-align: left; transition: transform 0.2s; }
-    .big-cta:hover { transform: translateY(-2px); }
-    .big-cta .tag { font-size: 0.78rem; font-weight: 800; text-transform: uppercase; }
-    .big-cta h3 { font-size: 1.15rem; margin-top: 4px; }
-    .mini-cta-stack { display: flex; flex-direction: column; gap: 10px; }
-    .pill-cta { background: #fff; border: 1.5px solid var(--ink); border-radius: 999px; padding: 13px 20px; font-size: 1rem; font-weight: 700; cursor: pointer; text-align: center; }
-    .pill-cta:hover { background: var(--ink); color: #fff; }
+    .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 15px;
+    }
 
-    .panel { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); animation: fadeUp 0.3s ease both; }
-    .panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
-    .tabs { display: inline-flex; background: var(--bg); padding: 4px; border-radius: 10px; gap: 4px; }
-    .tab-btn { border: none; background: transparent; padding: 6px 12px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; color: var(--muted); }
-    .tab-btn.active { background: #fff; color: var(--ink); box-shadow: 0 2px 6px rgba(0,0,0,0.07); }
-    .criteria-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
-    .crit-btn { border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 6px 12px; font-size: 0.83rem; font-weight: 600; cursor: pointer; }
-    .crit-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
-    .filter-toggle { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 6px 11px; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
-    .filter-drawer { display: none; flex-wrap: wrap; gap: 10px; padding: 12px; background: var(--bg); border-radius: 10px; margin-bottom: 12px; }
-    .filter-drawer.open { display: flex; }
-    .filter-drawer input, .filter-drawer select { padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line); background: #fff; font-size: 0.84rem; }
+    .brand-list {
+        grid-template-columns: repeat(3, 1fr);
+    }
 
-    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 12px; }
-    .item-card { background: #fff; border: 1px solid var(--line-soft); border-radius: 14px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; transition: transform 0.2s, border-color 0.2s; }
-    .item-card:hover { transform: translateY(-2px); border-color: var(--ink); }
-    .item-card .img-wrap { background: #fff; height: 150px; display: flex; align-items: center; justify-content: center; padding: 10px; border-bottom: 1px solid var(--line-soft); }
-    .item-card .img-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
-    .item-card .body { padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
-    .item-card .title { font-weight: 700; font-size: 0.9rem; }
-    .item-card .price { font-weight: 800; font-size: 0.95rem; }
-    .mini-specs { font-size: 0.76rem; color: var(--muted); }
-    .score-pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
-    .score-pill { font-size: 0.72rem; font-weight: 700; border: 1px solid var(--line); background: var(--bg); padding: 2px 6px; border-radius: 6px; }
+    .side-title {
+        font-size: 19px;
+    }
 
-    .pager { margin-top: 14px; display: flex; justify-content: center; align-items: center; gap: 10px; }
-    .pager button { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-weight: 600; }
-    .pager button:disabled { opacity: 0.4; cursor: not-allowed; }
+    .market-link {
+        margin-top: 15px;
+    }
 
-    .cmp-selects { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
-    .cmp-selects select { flex: 1; min-width: 220px; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--line); background: #fff; font-size: 0.88rem; }
-    .duel-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-    .duel-table th, .duel-table td { padding: 9px 10px; border-bottom: 1px solid var(--line-soft); text-align: left; }
-    .duel-table th { background: var(--bg); font-weight: 700; }
-    .duel-summary { margin-top: 12px; padding: 12px 14px; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--bg); font-size: 0.88rem; }
+    main {
+        padding: 20px 14px;
+    }
 
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(17, 24, 39, 0.55); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
-    .modal-backdrop.open { display: flex; }
-    .modal { background: #fff; width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto; border-radius: 18px; padding: 20px; position: relative; animation: popIn 0.2s ease both; }
-    .modal-close { position: absolute; top: 12px; right: 12px; border: 1px solid var(--line); background: #fff; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-weight: 700; }
-    .modal-head { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 14px; align-items: center; }
-    .modal-head .img-wrap { width: 160px; height: 150px; border: 1px solid var(--line-soft); border-radius: 12px; background: #fff; display: flex; align-items: center; justify-content: center; padding: 10px; }
-    .modal-head .img-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
-    .compact-specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 7px; font-size: 0.8rem; color: var(--muted); background: var(--bg); padding: 12px; border-radius: 12px; margin-bottom: 14px; }
-    .compact-specs b { color: var(--ink); }
-    .ml-list { display: flex; flex-direction: column; gap: 8px; }
-    .ml-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; border: 1px solid var(--line-soft); border-radius: 12px; padding: 10px 12px; text-decoration: none; color: var(--ink); }
-    .ml-row:hover { border-color: var(--ink); }
-    .ml-price { font-weight: 800; font-size: 0.96rem; }
-    .ml-meta { font-size: 0.78rem; color: var(--muted); }
-    .hidden { display: none !important; }
-  </style>
+    .popular-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+    }
+
+    .popular-card:last-child {
+        display: none;
+    }
+
+    .smart-grid,
+    .quick-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .smart-card {
+        min-height: 130px;
+    }
+
+    .catalog-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+    }
+
+    .comparator-controls {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-device {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-device img {
+        height: 180px;
+    }
+
+    .home-button {
+        right: 12px;
+        width: 35px;
+        height: 35px;
+    }
+}
+
+@media(max-width: 390px) {
+    .brand-list {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .popular-card {
+        height: 195px;
+    }
+
+    .popular-image {
+        height: 125px;
+    }
+}
+</style>
 </head>
+
 <body>
-  <header>
-    <div class="header-inner">
-      <div></div>
-      <div class="brand-title" onclick="goHome()">Phone <span class="radar-italic">Radar</span></div>
-      <button class="home-btn" onclick="goHome()">Inicio</button>
+
+<!-- HEADER -->
+
+<header>
+    <a href="#" class="logo" onclick="goHome()">
+        Phone<span>Radar</span>
+    </a>
+
+    <button class="home-button" onclick="goHome()" title="Inicio">
+        ⌂
+    </button>
+</header>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="side-search">
+        <input
+            type="text"
+            id="phoneSideSearch"
+            placeholder="Buscar celulares..."
+            onkeydown="if(event.key==='Enter') searchFromSidebar('phone')"
+        >
+        <span class="search-icon">⌕</span>
     </div>
-  </header>
 
-  <div class="shell">
-    <aside class="sidebar">
-      <div class="search-box">
-        <input id="globalSearch" type="search" placeholder="Buscar celulares y notebooks" />
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
-      </div>
-      <div class="side-title">Celulares</div>
-      <div id="phoneBrands" class="brand-list-1col"></div>
-      <div class="side-title">Notebooks</div>
-      <div id="nbBrands" class="brand-list-2col"></div>
-      <a class="ml-side-btn" href="https://www.mercadolibre.com.ar/" target="_blank" rel="noopener">Mercado Libre</a>
-    </aside>
+    <h2 class="side-title">Celulares</h2>
 
-    <main class="main-col">
-      <section class="top5-grid" id="top5Grid"></section>
+    <div class="brand-list" id="phoneBrands">
 
-      <section class="sketch-row-2">
-        <button class="big-cta" onclick="openFinder('phone')">
-          <div class="tag">¡NUEVO!</div>
-          <h3>Busca tu celular según lo que necesitás</h3>
-        </button>
-        <button class="big-cta" onclick="openFinder('notebook')">
-          <div class="tag">¡NUEVO!</div>
-          <h3>Busca tu notebook según lo que necesitás</h3>
-        </button>
-      </section>
+        <button onclick="filterBrand('phone','Huawei')">Huawei</button>
+        <button onclick="filterBrand('phone','Motorola')">Motorola</button>
+        <button onclick="filterBrand('phone','Apple')">iPhone</button>
+        <button onclick="filterBrand('phone','Samsung')">Samsung</button>
+        <button onclick="filterBrand('phone','Xiaomi')">Xiaomi</button>
+        <button onclick="filterBrand('phone','Vivo')">VIVO</button>
+        <button onclick="filterBrand('phone','Google Pixel')">Google Pixel</button>
+        <button onclick="filterBrand('phone','POCO')">POCO</button>
+        <button onclick="filterBrand('phone','Redmi')">Redmi</button>
 
-      <section class="sketch-row-2">
-        <div class="mini-cta-stack">
-          <button class="pill-cta" onclick="openSpecial('international')">Internacional</button>
-          <button class="pill-cta" onclick="openSpecial('refurbished')">Reacondicionados</button>
-        </div>
-        <button class="big-cta" onclick="openComparator()" style="display:flex;align-items:center;justify-content:center;text-align:center;">
-          <h3>Comparador de celulares y notebooks</h3>
-        </button>
-      </section>
-
-      <!-- Catálogo oculto al inicio hasta tocar marca / buscador / categorías -->
-      <section id="catalogPanel" class="panel hidden">
-        <div class="panel-head">
-          <h2 id="catalogTitle" style="font-size:1.1rem">Catálogo</h2>
-          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-            <div class="tabs">
-              <button class="tab-btn active" data-type="phone" onclick="switchCatalogType('phone')">Celulares</button>
-              <button class="tab-btn" data-type="notebook" onclick="switchCatalogType('notebook')">Notebooks</button>
-            </div>
-            <button class="filter-toggle" onclick="toggleFilters()">Filtros ▾</button>
-          </div>
-        </div>
-
-        <div id="criteriaRow" class="criteria-row"></div>
-
-        <div id="filterDrawer" class="filter-drawer">
-          <input id="minPrice" type="number" placeholder="Precio mínimo (ARS)" oninput="resetPageAndRender()" />
-          <input id="maxPrice" type="number" placeholder="Precio máximo (ARS)" oninput="resetPageAndRender()" />
-          <select id="sortBy" onchange="resetPageAndRender()">
-            <option value="score">Ordenar: Mejor puntaje elegido</option>
-            <option value="priceAsc">Precio: menor a mayor</option>
-            <option value="priceDesc">Precio: mayor a menor</option>
-          </select>
-        </div>
-
-        <div id="catalogGrid" class="cards-grid"></div>
-        <div id="pager" class="pager"></div>
-      </section>
-
-      <!-- Comparador oculto al inicio hasta tocar el botón -->
-      <section id="comparePanel" class="panel hidden">
-        <div class="panel-head">
-          <h2 style="font-size:1.1rem">Comparador — Duelo / Acta Técnica</h2>
-          <div class="tabs">
-            <button class="tab-btn active" data-cmp="phone" onclick="switchCompareType('phone')">Celulares</button>
-            <button class="tab-btn" data-cmp="notebook" onclick="switchCompareType('notebook')">Notebooks</button>
-          </div>
-        </div>
-        <div class="criteria-row">
-          <button class="crit-btn active" id="cmpCheapBtn" onclick="toggleCompareCheap()">Barato</button>
-        </div>
-        <div class="cmp-selects">
-          <select id="cmpA" onchange="drawCompare()"></select>
-          <select id="cmpB" onchange="drawCompare()"></select>
-        </div>
-        <div id="cmpResult"></div>
-      </section>
-    </main>
-  </div>
-
-  <div id="modalBackdrop" class="modal-backdrop" onclick="if(event.target===this)closeModal()">
-    <div class="modal">
-      <button class="modal-close" onclick="closeModal()">✕</button>
-      <div id="modalContent"></div>
     </div>
-  </div>
 
-  <script src="notebooks.js?v=3"></script>
-  <script src="phones.js?v=3"></script>
-  <script>
-    const fmtARS = (n) => new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(n);
-    const PHONE_CRITERIA = [
-      { key: "camara", label: "Cámara" },
-      { key: "bateria", label: "Batería" },
-      { key: "gaming", label: "Gaming" },
-      { key: "basicas", label: "Tareas básicas" },
-      { key: "comodidad", label: "Comodidad" },
-      { key: "pantalla", label: "Pantalla" },
-      { key: "barato", label: "Barato" }
-    ];
-    const NB_CRITERIA = [
-      { key: "oficina", label: "Oficina" },
-      { key: "gaming", label: "Gaming" },
-      { key: "bateria", label: "Batería" },
-      { key: "comodidad", label: "Comodidad" },
-      { key: "diseno", label: "Diseño" },
-      { key: "barato", label: "Barato" }
-    ];
+    <div class="side-search" style="margin-top:30px">
+        <input
+            type="text"
+            id="notebookSideSearch"
+            placeholder="Buscar notebooks..."
+            onkeydown="if(event.key==='Enter') searchFromSidebar('notebook')"
+        >
+        <span class="search-icon">⌕</span>
+    </div>
 
-    const PHONES = window.PHONES || [];
-    const NOTEBOOKS = window.NOTEBOOKS || [];
-    const PAGE_SIZE = 24;
+    <h2 class="side-title">Notebooks</h2>
 
-    const state = {
-      type: "phone",
-      mode: "normal",
-      brand: "",
-      search: "",
-      criteria: ["camara", "bateria"],
-      cmpType: "phone",
-      cmpCheap: true,
-      page: 1
-    };
+    <div class="brand-list" id="notebookBrands">
 
-    function fallbackImg(item) {
-      const label = (item.name || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").slice(0, 26);
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="220" height="170" viewBox="0 0 220 170"><rect width="220" height="170" fill="#ffffff"/><text x="110" y="78" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#111827">${item.brand}</text><text x="110" y="102" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#4b5563">${label}</text></svg>`;
-      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-    }
+        <button onclick="filterBrand('notebook','Lenovo')">Lenovo</button>
+        <button onclick="filterBrand('notebook','Samsung')">Samsung</button>
+        <button onclick="filterBrand('notebook','HP')">HP</button>
+        <button onclick="filterBrand('notebook','Acer')">Acer</button>
+        <button onclick="filterBrand('notebook','Apple')">Apple</button>
+        <button onclick="filterBrand('notebook','MSI')">MSI</button>
+        <button onclick="filterBrand('notebook','Dell')">Dell</button>
+        <button onclick="filterBrand('notebook','EXO')">EXO</button>
+        <button onclick="filterBrand('notebook','ASUS')">ASUS</button>
+        <button onclick="filterBrand('notebook','Gigabyte')">Gigabyte</button>
 
-    function itemImg(item) {
-      return `<img src="${item.image}" alt="${item.name}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackImg(item)}'" />`;
-    }
+    </div>
 
-    function renderTop5() {
-      const top5 = PHONES.filter((p) => p.trending).slice(0, 5);
-      document.getElementById("top5Grid").innerHTML = top5.map((p) => `
-        <div class="top-card" onclick="openModal('${p.id}','phone')">
-          <div class="img-wrap">${itemImg(p)}</div>
-          <div class="meta">
-            <div class="t-name">${p.name}</div>
-            <div class="t-price">desde ${fmtARS(p.mlListings[0].priceArs)}</div>
-          </div>
-        </div>`).join("");
-    }
+    <a class="market-link"
+       href="https://www.mercadolibre.com.ar/"
+       target="_blank"
+       rel="noopener">
+        <span>Mercado Libre</span>
+        <span style="font-size:24px">↗</span>
+    </a>
 
-    function renderSidebarBrands() {
-      const phoneOrder = ["Huawei", "Motorola", "Apple", "Samsung", "Xiaomi", "Redmi", "POCO", "Vivo", "Google Pixel"];
-      const nbOrder = ["Lenovo", "Samsung", "HP", "Acer", "Apple", "MSI", "Dell", "EXO", "ASUS", "Gigabyte"];
-      const logoFallback = "data:image/svg+xml;charset=utf-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><rect width="16" height="16" rx="3" fill="#e5e7eb"/></svg>');
+</aside>
 
-      const build = (list, logos, type) => list.map((b) => `
-        <button class="brand-btn ${state.type === type && state.brand === b ? "active" : ""}" onclick="selectBrand('${b}','${type}')">
-          <img class="brand-logo-img" src="${logos[b] || logoFallback}" alt="${b}" onerror="this.onerror=null;this.src='${logoFallback}'" />
-          <span>${b}</span>
-        </button>`).join("");
+<!-- MAIN -->
 
-      document.getElementById("phoneBrands").innerHTML = build(phoneOrder, window.PHONE_LOGOS || {}, "phone");
-      document.getElementById("nbBrands").innerHTML = build(nbOrder, window.NB_LOGOS || {}, "notebook");
-    }
+<main>
 
-    function showCatalog() {
-      document.getElementById("catalogPanel").classList.remove("hidden");
-      document.getElementById("comparePanel").classList.add("hidden");
-    }
+    <!-- MOST PURCHASED -->
 
-    window.selectBrand = function (brand, type) {
-      showCatalog();
-      state.mode = "normal";
-      state.type = type;
-      state.brand = state.brand === brand && state.type === type ? "" : brand;
-      state.criteria = type === "phone" ? ["camara", "bateria"] : ["oficina", "bateria"];
-      state.page = 1;
-      syncTabs();
-      renderSidebarBrands();
-      renderCriteria();
-      renderCatalog();
-    };
+    <section id="homeSection">
 
-    window.goHome = function () {
-      state.brand = "";
-      state.mode = "normal";
-      state.search = "";
-      state.page = 1;
-      document.getElementById("globalSearch").value = "";
-      document.getElementById("catalogPanel").classList.add("hidden");
-      document.getElementById("comparePanel").classList.add("hidden");
-      renderSidebarBrands();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    };
-
-    window.openFinder = function (type) {
-      showCatalog();
-      state.type = type;
-      state.mode = "normal";
-      state.brand = "";
-      state.criteria = type === "phone" ? ["camara", "bateria"] : ["oficina", "bateria"];
-      state.page = 1;
-      syncTabs();
-      renderSidebarBrands();
-      renderCriteria();
-      renderCatalog();
-    };
-
-    window.openSpecial = function (mode) {
-      showCatalog();
-      state.mode = mode;
-      state.type = "phone";
-      state.brand = "";
-      state.page = 1;
-      syncTabs();
-      renderSidebarBrands();
-      renderCriteria();
-      renderCatalog();
-    };
-
-    window.switchCatalogType = function (type) {
-      state.type = type;
-      state.brand = "";
-      state.criteria = type === "phone" ? ["camara", "bateria"] : ["oficina", "bateria"];
-      state.page = 1;
-      syncTabs();
-      renderSidebarBrands();
-      renderCriteria();
-      renderCatalog();
-    };
-
-    function syncTabs() {
-      document.querySelectorAll("[data-type]").forEach((b) => b.classList.toggle("active", b.dataset.type === state.type));
-      document.querySelectorAll("[data-cmp]").forEach((b) => b.classList.toggle("active", b.dataset.cmp === state.cmpType));
-    }
-
-    function renderCriteria() {
-      const list = state.type === "phone" ? PHONE_CRITERIA : NB_CRITERIA;
-      document.getElementById("criteriaRow").innerHTML = list.map((c) => `
-        <button class="crit-btn ${state.criteria.includes(c.key) ? "active" : ""}" onclick="toggleCriterion('${c.key}')">${c.label}</button>`).join("");
-    }
-
-    window.toggleCriterion = function (key) {
-      state.criteria = state.criteria.includes(key) ? state.criteria.filter((k) => k !== key) : [...state.criteria, key];
-      state.page = 1;
-      renderCriteria();
-      renderCatalog();
-    };
-
-    window.toggleFilters = () => document.getElementById("filterDrawer").classList.toggle("open");
-    window.resetPageAndRender = () => { state.page = 1; renderCatalog(); };
-
-    function avgScore(item) {
-      const keys = state.criteria.length ? state.criteria : Object.keys(item.scores);
-      return keys.reduce((s, k) => s + (item.scores[k] || 0), 0) / keys.length;
-    }
-
-    function renderCatalog() {
-      const src = state.type === "phone" ? PHONES : NOTEBOOKS;
-      const minP = Number(document.getElementById("minPrice").value) || 0;
-      const maxP = Number(document.getElementById("maxPrice").value) || Infinity;
-      const sortBy = document.getElementById("sortBy").value;
-      const q = state.search.trim().toLowerCase();
-
-      let list = src.filter((i) => {
-        if (state.mode === "international") return i.international;
-        if (state.mode === "refurbished") return i.refurbished;
-        return true;
-      });
-      if (state.brand) list = list.filter((i) => i.brand === state.brand);
-      if (q) list = list.filter((i) => i.name.toLowerCase().includes(q) || i.processor.toLowerCase().includes(q));
-      list = list.filter((i) => i.mlListings[0].priceArs >= minP && i.mlListings[0].priceArs <= maxP);
-
-      if (sortBy === "priceAsc") list.sort((a, b) => a.mlListings[0].priceArs - b.mlListings[0].priceArs);
-      else if (sortBy === "priceDesc") list.sort((a, b) => b.mlListings[0].priceArs - a.mlListings[0].priceArs);
-      else list.sort((a, b) => avgScore(b) - avgScore(a));
-
-      const title = state.mode === "international" ? "Internacional" : state.mode === "refurbished" ? "Reacondicionados" : state.brand || (state.type === "phone" ? "Celulares" : "Notebooks");
-      document.getElementById("catalogTitle").textContent = `${title} (${list.length})`;
-
-      const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
-      if (state.page > totalPages) state.page = totalPages;
-      const pageItems = list.slice((state.page - 1) * PAGE_SIZE, state.page * PAGE_SIZE);
-
-      document.getElementById("catalogGrid").innerHTML = pageItems.map((item) => {
-        const specs = item.type === "phone"
-          ? `RAM: ${item.ramMin}–${item.ramMax} GB · Alm.: ${item.storageMin}–${item.storageMax} GB<br>${item.processor}`
-          : `RAM: ${item.ramGb} GB · ${item.storageGb} GB ${item.storageType}<br>${item.processor} · ${item.batteryHours} hs`;
-        const pills = (state.criteria.length ? state.criteria : ["barato"]).map((k) => `<span class="score-pill">${k.toUpperCase()}: ${item.scores[k] || 0}/100</span>`).join("");
-        return `
-          <div class="item-card" onclick="openModal('${item.id}','${item.type}')">
-            <div class="img-wrap">${itemImg(item)}</div>
-            <div class="body">
-              <div class="title">${item.name}</div>
-              <div class="price">${fmtARS(item.mlListings[0].priceArs)}</div>
-              <div class="mini-specs">${specs}</div>
-              <div class="score-pills">${pills}</div>
+        <div class="section-heading">
+            <div>
+                <h2>Los más comprados</h2>
+                <p>Los cinco equipos destacados de Phone Radar</p>
             </div>
-          </div>`;
-      }).join("");
-
-      document.getElementById("pager").innerHTML = totalPages > 1
-        ? `<button ${state.page === 1 ? "disabled" : ""} onclick="state.page--;renderCatalog()">Anterior</button>
-           <span style="font-size:0.85rem;font-weight:600">Página ${state.page} de ${totalPages}</span>
-           <button ${state.page === totalPages ? "disabled" : ""} onclick="state.page++;renderCatalog()">Siguiente</button>`
-        : "";
-    }
-
-    window.openModal = function (id, type) {
-      const item = (type === "phone" ? PHONES : NOTEBOOKS).find((x) => x.id === id);
-      if (!item) return;
-      const sortedMl = [...item.mlListings].sort((a, b) => a.priceArs - b.priceArs);
-      const specs = type === "phone"
-        ? `<div><b>RAM:</b> ${item.ramMin}–${item.ramMax} GB</div><div><b>Almacenamiento:</b> ${item.storageMin}–${item.storageMax} GB</div><div><b>Procesador:</b> ${item.processor}</div><div><b>Batería:</b> ${item.batteryMah} mAh (${item.charging})</div><div><b>Pantalla:</b> ${item.screen}</div><div><b>Cámara:</b> ${item.camera}</div><div><b>Extras:</b> ${item.extras}</div><div><b>Año:</b> ${item.year}</div>`
-        : `<div><b>RAM:</b> ${item.ramGb} GB</div><div><b>Almacenamiento:</b> ${item.storageGb} GB ${item.storageType}</div><div><b>Procesador:</b> ${item.processor}</div><div><b>Batería:</b> ${item.batteryHours} horas</div><div><b>Pantalla:</b> ${item.screenDetail} (${item.screenType})</div><div><b>Extras:</b> ${item.extras}</div><div><b>Año:</b> ${item.year}</div>`;
-
-      document.getElementById("modalContent").innerHTML = `
-        <div class="modal-head">
-          <div class="img-wrap">${itemImg(item)}</div>
-          <div>
-            <h2 style="font-size:1.25rem">${item.name}</h2>
-            <div style="font-size:1.2rem;font-weight:800;margin-top:4px">Desde ${fmtARS(sortedMl[0].priceArs)}</div>
-            <div style="font-size:0.84rem;color:var(--muted);margin-top:2px">${item.brand} · ${item.year}</div>
-          </div>
         </div>
-        <div class="compact-specs">${specs}</div>
-        <h3 style="font-size:0.96rem;margin-bottom:8px">Publicaciones en Mercado Libre (menor a mayor)</h3>
-        <div class="ml-list">${sortedMl.map((m) => `
-          <a class="ml-row" href="${m.url}" target="_blank" rel="noopener">
-            <div><div><b>${m.title}</b></div><div class="ml-meta">${m.seller} · ${m.installments}${m.freeShipping ? " · Envío gratis" : ""}</div></div>
-            <div class="ml-price">${fmtARS(m.priceArs)}</div>
-          </a>`).join("")}</div>`;
-      document.getElementById("modalBackdrop").classList.add("open");
-    };
-    window.closeModal = () => document.getElementById("modalBackdrop").classList.remove("open");
 
-    const SCREEN_RANK = { OLED: 95, "Mini-LED": 90, IPS: 78, LCD: 62 };
-    window.openComparator = function () {
-      document.getElementById("catalogPanel").classList.add("hidden");
-      document.getElementById("comparePanel").classList.remove("hidden");
-      populateCompareSelects();
-    };
-    window.switchCompareType = function (type) {
-      state.cmpType = type;
-      syncTabs();
-      populateCompareSelects();
-    };
-    window.toggleCompareCheap = function () {
-      state.cmpCheap = !state.cmpCheap;
-      document.getElementById("cmpCheapBtn").classList.toggle("active", state.cmpCheap);
-      drawCompare();
-    };
+        <div class="popular-grid" id="popularGrid">
 
-    function populateCompareSelects() {
-      const list = state.cmpType === "phone" ? PHONES : NOTEBOOKS;
-      const opts = list.map((i) => `<option value="${i.id}">${i.name} — ${fmtARS(i.mlListings[0].priceArs)}</option>`).join("");
-      const a = document.getElementById("cmpA");
-      const b = document.getElementById("cmpB");
-      a.innerHTML = opts;
-      b.innerHTML = opts;
-      if (list.length > 1) b.selectedIndex = 1;
-      drawCompare();
+            <div class="empty-state" style="grid-column:1/-1">
+                Cargando equipos...
+            </div>
+
+        </div>
+
+        <!-- SMART SEARCH -->
+
+        <div class="smart-grid">
+
+            <button class="smart-card" onclick="openSmartSearch('phone')">
+
+                <span class="new-label">¡NUEVO!</span>
+
+                <h2>
+                    Buscá tu celular según lo que necesitás
+                </h2>
+
+                <p>Encontrá el celular ideal para vos.</p>
+
+            </button>
+
+            <button class="smart-card" onclick="openSmartSearch('notebook')">
+
+                <span class="new-label">¡NUEVO!</span>
+
+                <h2>
+                    Buscá tu notebook según lo que necesitás
+                </h2>
+
+                <p>Encontrá la notebook que mejor se adapte a vos.</p>
+
+            </button>
+
+        </div>
+
+        <!-- QUICK ACCESS -->
+
+        <div class="quick-grid">
+
+            <button class="quick-button" onclick="openInternational()">
+                Internacional
+            </button>
+
+            <button class="quick-button" onclick="showSection('comparatorSection')">
+                Comparador de celulares
+            </button>
+
+        </div>
+
+        <!-- RECOMMENDATIONS -->
+
+        <section class="content-section" id="recommendationsSection">
+
+            <h2>Recomendaciones</h2>
+
+            <p class="subtitle">
+                Equipos destacados de nuestro catálogo.
+            </p>
+
+            <div class="catalog-grid" id="recommendationsGrid">
+
+                <div class="empty-state" style="grid-column:1/-1">
+                    Cargando recomendaciones...
+                </div>
+
+            </div>
+
+        </section>
+
+    </section>
+
+    <!-- SMART SEARCH / CATALOG -->
+
+    <section class="catalog-section" id="catalogSection">
+
+        <div class="section-heading">
+
+            <div>
+                <h2 id="catalogTitle">Buscar dispositivos</h2>
+                <p id="catalogDescription">
+                    Explorá nuestro catálogo.
+                </p>
+            </div>
+
+            <button class="primary-button" onclick="goHome()">
+                Inicio
+            </button>
+
+        </div>
+
+        <div class="catalog-toolbar">
+
+            <input
+                type="text"
+                id="catalogSearch"
+                placeholder="Buscar modelo o marca..."
+                oninput="renderCatalog()"
+            >
+
+            <select id="priceFilter" onchange="renderCatalog()">
+                <option value="all">Todos los precios</option>
+                <option value="300000">Hasta $300.000</option>
+                <option value="500000">Hasta $500.000</option>
+                <option value="800000">Hasta $800.000</option>
+                <option value="1200000">Hasta $1.200.000</option>
+                <option value="2000000">Hasta $2.000.000</option>
+            </select>
+
+            <select id="sortFilter" onchange="renderCatalog()">
+                <option value="score">Mejor puntuación</option>
+                <option value="priceAsc">Menor precio</option>
+                <option value="priceDesc">Mayor precio</option>
+                <option value="name">Nombre A-Z</option>
+            </select>
+
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid"></div>
+
+    </section>
+
+    <!-- COMPARATOR -->
+
+    <section class="content-section" id="comparatorSection"
+             style="display:none">
+
+        <h2>Duelo / Acta Técnica</h2>
+
+        <p class="subtitle">
+            Compará dos celulares y descubrí cuál ofrece mejores características.
+        </p>
+
+        <div class="comparator-box">
+
+            <div class="comparator-controls">
+
+                <select id="compareOne">
+                    <option value="">Seleccionar primer celular</option>
+                </select>
+
+                <select id="compareTwo">
+                    <option value="">Seleccionar segundo celular</option>
+                </select>
+
+                <button class="primary-button" onclick="compareDevices()">
+                    Comparar
+                </button>
+
+            </div>
+
+            <div class="comparison-result" id="comparisonResult">
+
+                <div class="empty-state">
+                    Seleccioná dos celulares para comenzar el duelo.
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- INTERNATIONAL -->
+
+    <section class="content-section" id="internationalSection"
+             style="display:none">
+
+        <h2>Internacional</h2>
+
+        <p class="subtitle">
+            Explorá equipos y modelos del mercado internacional.
+        </p>
+
+        <div class="empty-state">
+            La sección internacional estará disponible en una próxima etapa.
+        </div>
+
+    </section>
+
+</main>
+</div>
+
+<footer>
+    <strong>Phone Radar</strong> · Compará antes de comprar.
+    <br>
+    Precios expresados en pesos argentinos (ARS).
+</footer>
+
+<!-- DEVICE MODAL -->
+
+<div class="modal" id="deviceModal" onclick="closeModalOutside(event)">
+
+    <div class="modal-content">
+
+        <button class="close-modal" onclick="closeModal()">×</button>
+
+        <div id="modalBody"></div>
+
+    </div>
+
+</div>
+
+<!-- DATA FILES -->
+
+<script src="phones.js"></script>
+<script src="notebooks.js"></script>
+
+<script>
+
+/* ==================================
+   PHONE RADAR - MAIN APPLICATION
+================================== */
+
+let currentType = 'phone';
+let currentBrand = '';
+let currentSearch = '';
+let currentSmartMode = false;
+
+let phoneData = [];
+let notebookData = [];
+
+/* DATA COMPATIBILITY */
+
+function findArray(names) {
+    for (const name of names) {
+        const value = window[name];
+
+        if (Array.isArray(value)) return value;
     }
 
-    window.drawCompare = function () {
-      const list = state.cmpType === "phone" ? PHONES : NOTEBOOKS;
-      const A = list.find((i) => i.id === document.getElementById("cmpA").value);
-      const B = list.find((i) => i.id === document.getElementById("cmpB").value);
-      if (!A || !B) return;
+    return [];
+}
 
-      const pA = A.mlListings[0].priceArs;
-      const pB = B.mlListings[0].priceArs;
-      let rows = [], winsA = [], winsB = [], sumA = 0, sumB = 0;
-      const add = (label, tA, tB, nA, nB) => {
-        sumA += nA; sumB += nB;
-        let w = "Empate";
-        if (nA > nB) { w = A.name; winsA.push(label); }
-        else if (nB > nA) { w = B.name; winsB.push(label); }
-        rows.push(`<tr><td><b>${label}</b></td><td>${tA}</td><td>${tB}</td><td>${w}</td></tr>`);
-      };
+function loadData() {
 
-      add("Precio", fmtARS(pA), fmtARS(pB), 100 - (pA / Math.max(pA, pB)) * 100, 100 - (pB / Math.max(pA, pB)) * 100);
-      if (state.cmpCheap) add("Barato", `${A.scores.barato}/100`, `${B.scores.barato}/100`, A.scores.barato, B.scores.barato);
+    phoneData = findArray([
+        'phones',
+        'PHONES',
+        'phoneData',
+        'phonesData',
+        'celulares',
+        'catalogoCelulares'
+    ]);
 
-      if (state.cmpType === "phone") {
-        add("RAM", `${A.ramMin}–${A.ramMax} GB`, `${B.ramMin}–${B.ramMax} GB`, A.ramMax * 6, B.ramMax * 6);
-        add("Almacenamiento", `${A.storageMin}–${A.storageMax} GB`, `${B.storageMin}–${B.storageMax} GB`, A.storageMax / 12, B.storageMax / 12);
-        add("Batería", `${A.batteryMah} mAh`, `${B.batteryMah} mAh`, A.batteryMah / 65, B.batteryMah / 65);
-        add("Cámara", `${A.scores.camara}/100`, `${B.scores.camara}/100`, A.scores.camara, B.scores.camara);
-        add("Pantalla", `${A.scores.pantalla}/100`, `${B.scores.pantalla}/100`, A.scores.pantalla, B.scores.pantalla);
-      } else {
-        add("Almacenamiento", `${A.storageGb} GB ${A.storageType}`, `${B.storageGb} GB ${B.storageType}`, A.storageGb / 12, B.storageGb / 12);
-        add("Procesador", A.processor, B.processor, (A.scores.oficina + A.scores.gaming) / 2, (B.scores.oficina + B.scores.gaming) / 2);
-        add("Batería (horas)", `${A.batteryHours} hs`, `${B.batteryHours} hs`, A.batteryHours * 5, B.batteryHours * 5);
-        add("Tipo de pantalla", A.screenType, B.screenType, SCREEN_RANK[A.screenType] || 70, SCREEN_RANK[B.screenType] || 70);
-      }
+    notebookData = findArray([
+        'notebooks',
+        'NOTEBOOKS',
+        'notebookData',
+        'notebooksData',
+        'laptops',
+        'catalogoNotebooks'
+    ]);
 
-      const winner = sumA > sumB ? A.name : sumB > sumA ? B.name : "Empate técnico";
-      document.getElementById("cmpResult").innerHTML = `
-        <table class="duel-table">
-          <thead><tr><th>Categoría</th><th>${A.name}</th><th>${B.name}</th><th>Gana</th></tr></thead>
-          <tbody>${rows.join("")}</tbody>
+    renderHome();
+    populateComparator();
+}
+
+/* NORMALIZATION */
+
+function getName(device) {
+    return device.name || device.nombre ||
+           device.model || device.modelo || 'Modelo sin nombre';
+}
+
+function getBrand(device) {
+    return device.brand || device.marca || '';
+}
+
+function getPrice(device) {
+
+    const price = device.price ?? device.precio ??
+                  device.priceARS ?? device.precioARS ?? 0;
+
+    return Number(String(price).replace(/[^\d.,]/g,'').replace(',','.')) || 0;
+}
+
+function getScore(device) {
+    return Number(device.score ?? device.puntaje ?? device.rating ?? 0);
+}
+
+function getImage(device) {
+    return device.image || device.imagen ||
+           device.photo || device.foto || '';
+}
+
+function getStorage(device) {
+    return device.storage || device.almacenamiento || '';
+}
+
+function getRAM(device) {
+    return device.ram || device.RAM || '';
+}
+
+function getDescription(device) {
+    return device.description || device.descripcion || '';
+}
+
+function money(value) {
+    if (!value) return 'Precio pendiente';
+
+    return new Intl.NumberFormat('es-AR', {
+        style: 'currency',
+        currency: 'ARS',
+        maximumFractionDigits: 0
+    }).format(value);
+}
+
+function allDevices(type) {
+    return type === 'phone' ? phoneData : notebookData;
+}
+
+/* IMAGES */
+
+function fallbackImage(brand) {
+
+    const colors = {
+        Huawei: '#b51d30',
+        Motorola: '#1765a6',
+        Apple: '#777777',
+        Samsung: '#164b91',
+        Xiaomi: '#ed6900',
+        Redmi: '#e45a23',
+        POCO: '#111111',
+        Vivo: '#1874c5',
+        'Google Pixel': '#4285f4',
+        Lenovo: '#df2727',
+        HP: '#1684bd',
+        Dell: '#1473a5',
+        ASUS: '#183b68',
+        Acer: '#6a9b35',
+        MSI: '#d32c36',
+        EXO: '#285a8c',
+        Gigabyte: '#2676b8'
+    };
+
+    const color = colors[brand] || '#155b32';
+
+    const svg = `
+    <svg xmlns="http://www.w3.org/2000/svg" width="300" height="300">
+        <rect width="300" height="300" rx="25" fill="#f5f6f5"/>
+        <circle cx="150" cy="125" r="53" fill="${color}" opacity=".12"/>
+        <rect x="125" y="78" width="50" height="95"
+              rx="9" fill="none" stroke="${color}" stroke-width="5"/>
+        <circle cx="150" cy="161" r="3" fill="${color}"/>
+        <text x="150" y="220" font-family="Arial"
+              font-size="17" font-weight="bold"
+              text-anchor="middle" fill="${color}">
+              ${String(brand || 'DEVICE').slice(0,16)}
+        </text>
+    </svg>`;
+
+    return 'data:image/svg+xml;charset=UTF-8,' +
+           encodeURIComponent(svg);
+}
+
+function imageHTML(device, type, className) {
+
+    const brand = getBrand(device);
+    const image = getImage(device);
+
+    const fallback = fallbackImage(brand);
+
+    const defaultPath = type === 'phone'
+        ? 'img/phones/'
+        : 'img/notebooks/';
+
+    const finalImage = image || fallback;
+
+    return `
+        <img
+            class="${className || ''}"
+            src="${escapeHTML(finalImage)}"
+            alt="${escapeHTML(getName(device))}"
+            data-fallback="${escapeHTML(fallback)}"
+            onerror="this.onerror=null;this.src=this.dataset.fallback"
+        >
+    `;
+}
+
+/* SECURITY */
+
+function escapeHTML(value) {
+
+    return String(value ?? '').replace(/[&<>"']/g, character => ({
+        '&':'&amp;',
+        '<':'&lt;',
+        '>':'&gt;',
+        '"':'&quot;',
+        "'":'&#039;'
+    })[character]);
+}
+
+/* HOME */
+
+function renderHome() {
+
+    const popular = [...phoneData]
+        .sort((a,b) =>
+            Number(b.purchases || b.comprados || 0) -
+            Number(a.purchases || a.comprados || 0)
+        )
+        .slice(0,5);
+
+    const popularGrid = document.getElementById('popularGrid');
+
+    if (!popular.length) {
+
+        popularGrid.innerHTML = `
+            <div class="empty-state" style="grid-column:1/-1">
+                No hay celulares cargados todavía.
+            </div>
+        `;
+
+    } else {
+
+        popularGrid.innerHTML = popular.map(device => `
+
+            <article class="popular-card"
+                onclick="openDevice('phone',${phoneData.indexOf(device)})">
+
+                <div class="popular-image">
+                    ${imageHTML(device,'phone')}
+                </div>
+
+                <div class="popular-info">
+
+                    <h3>${escapeHTML(getName(device))}</h3>
+
+                    <p>Desde ${money(getPrice(device))}</p>
+
+                </div>
+
+            </article>
+
+        `).join('');
+
+    }
+
+    const recommendations = [...phoneData]
+        .filter(device => getPrice(device) > 0)
+        .sort((a,b) => getScore(b)-getScore(a))
+        .slice(0,4);
+
+    const recommendationsGrid =
+        document.getElementById('recommendationsGrid');
+
+    if (!recommendations.length) {
+
+        recommendationsGrid.innerHTML = `
+            <div class="empty-state" style="grid-column:1/-1">
+                Las recomendaciones aparecerán cuando se cargue el catálogo.
+            </div>
+        `;
+
+    } else {
+
+        recommendationsGrid.innerHTML =
+            recommendations.map(device => createDeviceCard(device,'phone')).join('');
+
+    }
+}
+
+/* DEVICE CARDS */
+
+function createDeviceCard(device,type) {
+
+    const index = allDevices(type).indexOf(device);
+
+    return `
+
+        <article class="device-card"
+            onclick="openDevice('${type}',${index})">
+
+            <div class="device-image">
+
+                ${imageHTML(device,type)}
+
+            </div>
+
+            <div class="device-info">
+
+                <h3>${escapeHTML(getName(device))}</h3>
+
+                <p>${escapeHTML(getBrand(device))}</p>
+
+                <div class="device-price">
+                    ${money(getPrice(device))}
+                </div>
+
+                <span class="device-score">
+                    ${getScore(device) > 0
+                        ? getScore(device) + '/100'
+                        : 'Puntaje pendiente'}
+                </span>
+
+            </div>
+
+        </article>
+
+    `;
+}
+
+/* NAVIGATION */
+
+function hideSections() {
+
+    document.getElementById('homeSection').style.display = 'none';
+
+    document.getElementById('catalogSection').classList.remove('visible');
+
+    document.getElementById('comparatorSection').style.display = 'none';
+
+    document.getElementById('internationalSection').style.display = 'none';
+}
+
+function goHome() {
+
+    hideSections();
+
+    document.getElementById('homeSection').style.display = 'block';
+
+    currentBrand = '';
+    currentSearch = '';
+    currentSmartMode = false;
+
+    document.getElementById('catalogSearch').value = '';
+
+    document.querySelectorAll('.brand-list button')
+        .forEach(button => button.classList.remove('active'));
+
+    window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showSection(id) {
+
+    hideSections();
+
+    document.getElementById(id).style.display = 'block';
+
+    if (id === 'comparatorSection') {
+        populateComparator();
+    }
+
+    window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function openSmartSearch(type) {
+
+    currentType = type;
+    currentBrand = '';
+    currentSearch = '';
+    currentSmartMode = true;
+
+    openCatalog(type);
+
+    document.getElementById('catalogTitle').textContent =
+        type === 'phone'
+            ? 'Encontrá tu celular ideal'
+            : 'Encontrá tu notebook ideal';
+
+    document.getElementById('catalogDescription').textContent =
+        'Elegí tus necesidades y explorá los equipos disponibles.';
+
+    document.getElementById('catalogSearch').placeholder =
+        'Buscar por modelo, marca o características...';
+
+    renderCatalog();
+
+}
+
+function openCatalog(type) {
+
+    currentType = type;
+
+    hideSections();
+
+    document.getElementById('catalogSection').classList.add('visible');
+
+    document.getElementById('catalogTitle').textContent =
+        type === 'phone' ? 'Catálogo de celulares' : 'Catálogo de notebooks';
+
+    document.getElementById('catalogSearch').value = '';
+
+    document.getElementById('catalogDescription').textContent =
+        'Explorá todos los modelos disponibles.';
+
+    window.scrollTo({top:0,behavior:'smooth'});
+
+    renderCatalog();
+
+}
+
+/* BRANDS */
+
+function filterBrand(type,brand) {
+
+    currentBrand = brand;
+    currentType = type;
+    currentSmartMode = false;
+
+    openCatalog(type);
+
+    document.getElementById('catalogTitle').textContent =
+        brand + (type === 'phone' ? ' - Celulares' : ' - Notebooks');
+
+    document.querySelectorAll('.brand-list button')
+        .forEach(button => button.classList.remove('active'));
+
+    event?.currentTarget?.classList.add('active');
+
+    renderCatalog();
+
+}
+
+function searchFromSidebar(type) {
+
+    currentType = type;
+    currentBrand = '';
+    currentSmartMode = false;
+
+    const value = type === 'phone'
+        ? document.getElementById('phoneSideSearch').value
+        : document.getElementById('notebookSideSearch').value;
+
+    openCatalog(type);
+
+    document.getElementById('catalogSearch').value = value;
+
+    renderCatalog();
+
+}
+
+/* SEARCH AND SCORE */
+
+function deviceText(device) {
+
+    return Object.values(device)
+        .filter(value => typeof value === 'string' ||
+                         typeof value === 'number')
+        .join(' ')
+        .toLowerCase();
+
+}
+
+function calculateDynamicScore(device,query) {
+
+    const text = deviceText(device);
+
+    let score = getScore(device);
+
+    if (!score) score = 50;
+
+    if (/barato|económico|economico|bajo presupuesto/.test(query)) {
+
+        const price = getPrice(device);
+
+        if (price > 0) {
+            score += Math.max(0,25 - price / 100000);
+        }
+
+        if (/ultra|pro max|fold|flagship/.test(text)) {
+            score -= 15;
+        }
+
+    }
+
+    if (/tareas básicas|tareas basicas|estudiar|oficina|navegar/.test(query)) {
+
+        if (/celeron|pentium|i3|ryzen 3|4gb|8gb/.test(text)) {
+            score += 12;
+        }
+
+        if (/i9|ryzen 9|ultra|rtx 4090|rtx 5090/.test(text)) {
+            score -= 15;
+        }
+
+    }
+
+    if (/gaming|jugar|juegos/.test(query)) {
+
+        if (/gaming|rtx|gtx|radeon|snapdragon 8/.test(text)) {
+            score += 15;
+        }
+
+    }
+
+    return Math.max(0,Math.min(100,Math.round(score)));
+
+}
+
+function renderCatalog() {
+
+    const grid = document.getElementById('catalogGrid');
+
+    const search = document.getElementById('catalogSearch')
+        .value.toLowerCase().trim();
+
+    const maxPrice = document.getElementById('priceFilter').value;
+
+    const sort = document.getElementById('sortFilter').value;
+
+    let devices = [...allDevices(currentType)];
+
+    if (currentBrand) {
+
+        devices = devices.filter(device =>
+            getBrand(device).toLowerCase() === currentBrand.toLowerCase()
+        );
+
+    }
+
+    if (search) {
+
+        devices = devices.filter(device =>
+            deviceText(device).includes(search)
+        );
+
+    }
+
+    if (maxPrice !== 'all') {
+
+        devices = devices.filter(device =>
+            getPrice(device) > 0 &&
+            getPrice(device) <= Number(maxPrice)
+        );
+
+    }
+
+    if (currentSmartMode && search) {
+
+        devices = devices.map(device => ({
+            ...device,
+            _dynamicScore: calculateDynamicScore(device,search)
+        }));
+
+        devices.sort((a,b) => b._dynamicScore-a._dynamicScore);
+
+        devices = devices.slice(0,50);
+
+    } else if (sort === 'priceAsc') {
+
+        devices.sort((a,b) => getPrice(a)-getPrice(b));
+
+    } else if (sort === 'priceDesc') {
+
+        devices.sort((a,b) => getPrice(b)-getPrice(a));
+
+    } else if (sort === 'name') {
+
+        devices.sort((a,b) => getName(a).localeCompare(getName(b)));
+
+    } else {
+
+        devices.sort((a,b) => getScore(b)-getScore(a));
+
+    }
+
+    if (!devices.length) {
+
+        grid.innerHTML = `
+            <div class="empty-state" style="grid-column:1/-1">
+                No encontramos equipos con esos filtros.
+            </div>
+        `;
+
+        return;
+
+    }
+
+    grid.innerHTML = devices.map(device => {
+
+        const original = allDevices(currentType)
+            .indexOf(device._dynamicScore !== undefined
+                ? allDevices(currentType).find(item =>
+                    getName(item) === getName(device) &&
+                    getBrand(item) === getBrand(device)
+                )
+                : device);
+
+        const card = createDeviceCard(
+            device._dynamicScore !== undefined
+                ? allDevices(currentType).find(item =>
+                    getName(item) === getName(device) &&
+                    getBrand(item) === getBrand(device)
+                ) || device
+                : device,
+            currentType
+        );
+
+        return card;
+
+    }).join('');
+
+}
+
+/* MODAL */
+
+function openDevice(type,index) {
+
+    const device = allDevices(type)[index];
+
+    if (!device) return;
+
+    const specifications = Object.entries(device)
+        .filter(([key,value]) =>
+            !['name','nombre','model','modelo','brand','marca',
+              'price','precio','image','imagen','photo','foto',
+              'purchases','comprados','score','puntaje'].includes(key)
+            && value !== null && value !== undefined && value !== ''
+            && typeof value !== 'object'
+        );
+
+    const details = specifications.map(([key,value]) => `
+
+        <p>
+            <strong>${escapeHTML(key)}:</strong>
+            ${escapeHTML(value)}
+        </p>
+
+    `).join('');
+
+    const modal = document.getElementById('deviceModal');
+
+    document.getElementById('modalBody').innerHTML = `
+
+        <div class="modal-device">
+
+            <div>
+                ${imageHTML(device,type)}
+            </div>
+
+            <div>
+
+                <h2>${escapeHTML(getName(device))}</h2>
+
+                <p>${escapeHTML(getBrand(device))}</p>
+
+                <div class="modal-price">
+                    ${money(getPrice(device))}
+                </div>
+
+                <p>
+                    <strong>Puntaje:</strong>
+                    ${getScore(device) || 'Pendiente'}/100
+                </p>
+
+                ${details}
+
+                <br>
+
+                <button class="primary-button"
+                    onclick="addToCompare('${type}',${index})">
+                    Agregar al comparador
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="market-publications">
+
+            <h3>Publicaciones de Mercado Libre</h3>
+
+            <div class="empty-state">
+                Las publicaciones reales se mostrarán cuando conectemos
+                la API de Mercado Libre.
+            </div>
+
+        </div>
+
+    `;
+
+    modal.classList.add('open');
+
+}
+
+function closeModal() {
+    document.getElementById('deviceModal').classList.remove('open');
+}
+
+function closeModalOutside(event) {
+    if (event.target.id === 'deviceModal') closeModal();
+}
+
+/* COMPARATOR */
+
+function populateComparator() {
+
+    const one = document.getElementById('compareOne');
+    const two = document.getElementById('compareTwo');
+
+    const previousOne = one.value;
+    const previousTwo = two.value;
+
+    const options = phoneData.map((device,index) => `
+
+        <option value="${index}">
+            ${escapeHTML(getBrand(device))} ${escapeHTML(getName(device))}
+        </option>
+
+    `).join('');
+
+    one.innerHTML =
+        '<option value="">Seleccionar primer celular</option>' + options;
+
+    two.innerHTML =
+        '<option value="">Seleccionar segundo celular</option>' + options;
+
+    one.value = previousOne;
+    two.value = previousTwo;
+
+}
+
+function addToCompare(type,index) {
+
+    if (type !== 'phone') {
+        alert('El comparador de notebooks estará disponible en otra sección.');
+        return;
+    }
+
+    const one = document.getElementById('compareOne');
+    const two = document.getElementById('compareTwo');
+
+    if (!one.value) {
+        one.value = String(index);
+    } else {
+        two.value = String(index);
+    }
+
+    closeModal();
+    showSection('comparatorSection');
+
+    if (one.value !== '' && two.value !== '') {
+        compareDevices();
+    }
+
+}
+
+function compareDevices() {
+
+    const firstIndex = document.getElementById('compareOne').value;
+    const secondIndex = document.getElementById('compareTwo').value;
+
+    const result = document.getElementById('comparisonResult');
+
+    if (firstIndex === '' || secondIndex === '') {
+
+        result.innerHTML = `
+            <div class="empty-state">
+                Seleccioná dos celulares para realizar el duelo.
+            </div>
+        `;
+
+        return;
+
+    }
+
+    if (firstIndex === secondIndex) {
+
+        result.innerHTML = `
+            <div class="empty-state">
+                Seleccioná dos modelos diferentes.
+            </div>
+        `;
+
+        return;
+
+    }
+
+    const a = phoneData[Number(firstIndex)];
+    const b = phoneData[Number(secondIndex)];
+
+    if (!a || !b) return;
+
+    const specs = [
+        ['Precio',getPrice(a),getPrice(b)],
+        ['RAM',getRAM(a),getRAM(b)],
+        ['Almacenamiento',getStorage(a),getStorage(b)],
+        ['Puntaje general',getScore(a),getScore(b)]
+    ];
+
+    const table = specs.map(([name,valueA,valueB]) => `
+
+        <tr>
+            <td>${name}</td>
+            <td>${name === 'Precio' ? money(valueA) :
+                  escapeHTML(valueA || 'No disponible')}</td>
+            <td>${name === 'Precio' ? money(valueB) :
+                  escapeHTML(valueB || 'No disponible')}</td>
+        </tr>
+
+    `).join('');
+
+    const scoreA = getScore(a);
+    const scoreB = getScore(b);
+
+    let verdict = 'No hay datos suficientes para determinar un ganador.';
+
+    if (scoreA > scoreB) {
+        verdict = 'Ganador: ' + getName(a);
+    } else if (scoreB > scoreA) {
+        verdict = 'Ganador: ' + getName(b);
+    } else if (scoreA === scoreB && scoreA > 0) {
+        verdict = 'Empate técnico.';
+    }
+
+    result.innerHTML = `
+
+        <table class="comparison-table">
+
+            <thead>
+                <tr>
+                    <th>Característica</th>
+                    <th>${escapeHTML(getName(a))}</th>
+                    <th>${escapeHTML(getName(b))}</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                ${table}
+            </tbody>
+
         </table>
-        <div class="duel-summary">
-          <b>Ganador por promedio general: ${winner}</b><br>
-          ${A.name} ganó en: ${winsA.length ? winsA.join(", ") : "ninguna categoría"}.<br>
-          ${B.name} ganó en: ${winsB.length ? winsB.join(", ") : "ninguna categoría"}.
-        </div>`;
-    };
 
-    document.getElementById("globalSearch").addEventListener("input", (e) => {
-      state.search = e.target.value;
-      state.page = 1;
-      showCatalog();
-      renderCatalog();
-    });
+        <div class="comparison-verdict">
+            ${escapeHTML(verdict)}
+        </div>
 
-    renderTop5();
-    renderSidebarBrands();
-    renderCriteria();
-  </script>
+    `;
+
+}
+
+/* INTERNATIONAL */
+
+function openInternational() {
+    showSection('internationalSection');
+}
+
+/* START */
+
+document.addEventListener('DOMContentLoaded',loadData);
+
+</script>
+
 </body>
 </html>
