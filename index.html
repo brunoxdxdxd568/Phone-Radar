@@ -3,18 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Phone Radar — Celulares y Notebooks en Argentina</title>
+  <title>Phone Radar</title>
   <style>
     :root {
-      --bg: #f4f6f9;
+      --bg: #f6f7f9;
       --surface: #ffffff;
-      --ink: #0f172a;
-      --muted: #64748b;
-      --line: #e2e8f0;
-      --accent: #111827;
-      --accent-soft: #eef2ff;
+      --ink: #111827;
+      --muted: #6b7280;
+      --line: #d1d5db;
+      --line-soft: #e5e7eb;
       --radius: 16px;
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --shadow: 0 6px 20px rgba(17, 24, 39, 0.06);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -22,224 +21,314 @@
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.45;
+      line-height: 1.4;
     }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(14px); }
+      from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
     @keyframes popIn {
-      from { opacity: 0; transform: scale(0.96); }
+      from { opacity: 0; transform: scale(0.97); }
       to { opacity: 1; transform: scale(1); }
     }
-    .anim-up { animation: fadeUp 0.45s ease both; }
 
-    /* Header */
+    /* Header fiel al boceto */
     header {
+      background: var(--surface);
+      border-bottom: 1.5px solid var(--ink);
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
     }
-    .topbar {
-      max-width: 1200px;
+    .header-inner {
+      max-width: 1260px;
       margin: 0 auto;
-      padding: 12px 18px;
-      display: flex;
-      flex-wrap: wrap;
+      padding: 10px 18px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
       gap: 12px;
-      justify-content: space-between;
     }
     .brand-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+      grid-column: 2;
+      font-size: 1.65rem;
       font-weight: 800;
-      font-size: 1.25rem;
       letter-spacing: -0.02em;
       cursor: pointer;
-    }
-    .search-wrap {
-      flex: 1;
-      min-width: 220px;
-      max-width: 440px;
-      position: relative;
-    }
-    .search-wrap input {
-      width: 100%;
-      padding: 10px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--bg);
-      font-size: 0.95rem;
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    .search-wrap input:focus {
-      border-color: var(--ink);
-      background: #fff;
-      box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
-    }
-    .store-badges {
       display: flex;
-      gap: 8px;
       align-items: center;
+      gap: 8px;
+      user-select: none;
     }
-    .badge-link {
-      text-decoration: none;
-      color: var(--ink);
+    .brand-title span.radar-italic {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+    }
+    .home-btn {
+      grid-column: 3;
+      justify-self: end;
       border: 1px solid var(--line);
-      background: #fff;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 6px 10px;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: transform 0.2s, box-shadow 0.2s;
+      gap: 5px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: transform 0.18s, border-color 0.18s;
     }
-    .badge-link:hover {
-      transform: translateY(-1px);
-      box-shadow: var(--shadow);
-    }
+    .home-btn:hover { transform: translateY(-1px); border-color: var(--ink); }
 
-    main {
-      max-width: 1200px;
+    /* Layout principal del boceto */
+    .shell {
+      max-width: 1260px;
       margin: 0 auto;
-      padding: 20px 18px 60px;
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-    }
-
-    h2 {
-      font-size: 1.15rem;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* Top 5 trending */
-    .trending-grid {
+      padding: 18px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-      gap: 14px;
+      grid-template-columns: 270px 1fr;
+      gap: 20px;
+      align-items: start;
     }
-    .trend-card {
+    @media (max-width: 920px) {
+      .shell { grid-template-columns: 1fr; }
+    }
+
+    /* Columna Izquierda */
+    .sidebar {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
-      animation: fadeUp 0.5s ease both;
-    }
-    .trend-card:hover {
-      transform: translateY(-4px);
+      padding: 14px;
       box-shadow: var(--shadow);
+      animation: fadeUp 0.35s ease both;
+      position: sticky;
+      top: 72px;
     }
-    .trend-card img {
+    .search-box {
+      position: relative;
+      margin-bottom: 14px;
+    }
+    .search-box input {
       width: 100%;
-      height: 125px;
-      object-fit: cover;
-      display: block;
-    }
-    .trend-card .info { padding: 10px 12px; }
-    .trend-card .name { font-weight: 700; font-size: 0.92rem; }
-    .trend-card .price { font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
-
-    /* Brand chips */
-    .brand-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .brand-chip {
-      border: 1px solid var(--line);
-      background: #fff;
+      padding: 9px 34px 9px 12px;
       border-radius: 999px;
-      padding: 7px 12px;
-      font-size: 0.86rem;
+      border: 1.5px solid var(--ink);
+      font-size: 0.9rem;
+      outline: none;
+      background: #fff;
+    }
+    .search-box svg {
+      position: absolute;
+      right: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: var(--muted);
+    }
+
+    .side-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin: 12px 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .brand-list-1col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .brand-list-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .brand-btn {
+      border: 1px solid var(--line-soft);
+      background: #fff;
+      border-radius: 10px;
+      padding: 6px 8px;
+      font-size: 0.84rem;
       font-weight: 600;
-      display: inline-flex;
+      display: flex;
       align-items: center;
       gap: 7px;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: all 0.16s ease;
+      text-align: left;
     }
-    .brand-chip:hover { transform: translateY(-1px); border-color: var(--ink); }
-    .brand-chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .brand-btn:hover { border-color: var(--ink); transform: translateX(2px); }
+    .brand-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
 
-    /* Sections & Controls */
+    .ml-side-btn {
+      margin-top: 14px;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--ink);
+      background: #fff;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.18s, background 0.18s, color 0.18s;
+    }
+    .ml-side-btn:hover { background: var(--ink); color: #fff; transform: translateY(-1px); }
+
+    /* Columna Derecha */
+    .main-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* 5 Tarjetas de arriba ("desde") */
+    .top5-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      animation: fadeUp 0.4s ease both;
+    }
+    @media (max-width: 1100px) {
+      .top5-grid { grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); }
+    }
+    .top-card {
+      background: #fff;
+      border: 1.5px solid var(--ink);
+      border-radius: 22px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .top-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .top-card .img-wrap {
+      background: #fff;
+      height: 125px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .top-card .img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .top-card .meta {
+      padding: 8px 10px 10px;
+      text-align: center;
+    }
+    .top-card .t-name { font-size: 0.8rem; font-weight: 700; }
+    .top-card .t-price { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+    /* Bloques del boceto */
+    .sketch-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 720px) {
+      .sketch-row-2 { grid-template-columns: 1fr; }
+    }
+    .big-cta {
+      background: #fff;
+      border: 1.5px solid var(--ink);
+      border-radius: 20px;
+      padding: 20px;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      animation: fadeUp 0.45s ease both;
+    }
+    .big-cta:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .big-cta .tag { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+    .big-cta h3 { font-size: 1.15rem; margin-top: 4px; }
+
+    .mini-cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pill-cta {
+      background: #fff;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 13px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.18s, background 0.18s, color 0.18s;
+    }
+    .pill-cta:hover { background: var(--ink); color: #fff; transform: translateY(-1px); }
+
+    /* Paneles dinámicos */
     .panel {
-      background: var(--surface);
+      background: #fff;
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 18px;
       box-shadow: var(--shadow);
+      animation: fadeUp 0.35s ease both;
+    }
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
     }
     .tabs {
       display: inline-flex;
       background: var(--bg);
       padding: 4px;
-      border-radius: 12px;
+      border-radius: 10px;
       gap: 4px;
-      margin-bottom: 14px;
     }
     .tab-btn {
       border: none;
       background: transparent;
-      padding: 7px 14px;
-      border-radius: 9px;
+      padding: 6px 12px;
+      border-radius: 8px;
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       cursor: pointer;
       color: var(--muted);
-      transition: all 0.2s;
     }
-    .tab-btn.active {
-      background: #fff;
-      color: var(--ink);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07);
-    }
+    .tab-btn.active { background: #fff; color: var(--ink); box-shadow: 0 2px 6px rgba(0,0,0,0.07); }
 
-    .criteria-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .criteria-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
     .crit-btn {
       border: 1px solid var(--line);
       background: var(--bg);
       border-radius: 999px;
-      padding: 6px 13px;
-      font-size: 0.84rem;
+      padding: 6px 12px;
+      font-size: 0.83rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.18s;
     }
-    .crit-btn.active {
-      background: var(--ink);
-      color: #fff;
-      border-color: var(--ink);
-    }
+    .crit-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
 
     .filter-toggle {
       border: 1px solid var(--line);
       background: #fff;
-      border-radius: 10px;
-      padding: 7px 12px;
-      font-size: 0.85rem;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
-      margin-bottom: 12px;
     }
     .filter-drawer {
       display: none;
@@ -247,9 +336,8 @@
       gap: 10px;
       padding: 12px;
       background: var(--bg);
-      border-radius: 12px;
-      margin-bottom: 14px;
-      animation: fadeUp 0.25s ease both;
+      border-radius: 10px;
+      margin-bottom: 12px;
     }
     .filter-drawer.open { display: flex; }
     .filter-drawer input, .filter-drawer select {
@@ -257,105 +345,109 @@
       border-radius: 8px;
       border: 1px solid var(--line);
       background: #fff;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
-    /* Product grid */
+    /* Tarjetas de catálogo */
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 12px;
     }
     .item-card {
       background: #fff;
-      border: 1px solid var(--line);
+      border: 1px solid var(--line-soft);
       border-radius: 14px;
       overflow: hidden;
+      cursor: pointer;
       display: flex;
       flex-direction: column;
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      animation: fadeUp 0.35s ease both;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
     }
-    .item-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow);
+    .item-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--ink); }
+    .item-card .img-wrap {
+      background: #fff;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      border-bottom: 1px solid var(--line-soft);
     }
-    .item-card img {
-      width: 100%;
-      height: 140px;
-      object-fit: cover;
+    .item-card .img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
     }
     .item-card .body {
-      padding: 12px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      flex: 1;
+      gap: 4px;
     }
-    .item-card .title { font-weight: 700; font-size: 0.95rem; }
-    .item-card .price { font-weight: 800; font-size: 1rem; }
-    .mini-specs {
-      font-size: 0.78rem;
-      color: var(--muted);
-      line-height: 1.4;
-    }
-    .score-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 4px;
-    }
+    .item-card .title { font-weight: 700; font-size: 0.9rem; }
+    .item-card .price { font-weight: 800; font-size: 0.95rem; }
+    .mini-specs { font-size: 0.76rem; color: var(--muted); }
+    .score-pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
     .score-pill {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       border: 1px solid var(--line);
       background: var(--bg);
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 6px;
     }
 
-    /* Monochrome Comparator ("Duelo / Acta Técnica") */
-    .compare-controls {
+    /* Paginación */
+    .pager {
+      margin-top: 14px;
       display: flex;
-      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
       gap: 10px;
-      margin-bottom: 14px;
     }
-    .compare-controls select {
+    .pager button {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .pager button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Comparador monocromático */
+    .cmp-selects { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .cmp-selects select {
       flex: 1;
-      min-width: 210px;
-      padding: 9px 12px;
+      min-width: 220px;
+      padding: 9px 10px;
       border-radius: 10px;
       border: 1px solid var(--line);
       background: #fff;
-      font-size: 0.9rem;
-    }
-    .duel-table {
-      width: 100%;
-      border-collapse: collapse;
       font-size: 0.88rem;
     }
+    .duel-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
     .duel-table th, .duel-table td {
       padding: 9px 10px;
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid var(--line-soft);
       text-align: left;
     }
     .duel-table th { background: var(--bg); font-weight: 700; }
     .duel-summary {
-      margin-top: 14px;
+      margin-top: 12px;
       padding: 12px 14px;
-      border: 1px solid var(--ink);
+      border: 1.5px solid var(--ink);
       border-radius: 12px;
       background: var(--bg);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
-    /* Modal */
+    /* Modal de producto */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(17, 24, 39, 0.55);
       display: none;
       align-items: center;
       justify-content: center;
@@ -371,13 +463,13 @@
       overflow-y: auto;
       border-radius: 18px;
       padding: 20px;
-      animation: popIn 0.22s ease both;
       position: relative;
+      animation: popIn 0.2s ease both;
     }
     .modal-close {
       position: absolute;
-      top: 14px;
-      right: 14px;
+      top: 12px;
+      right: 12px;
       border: 1px solid var(--line);
       background: #fff;
       width: 32px;
@@ -386,166 +478,179 @@
       cursor: pointer;
       font-weight: 700;
     }
-    .modal-head {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 14px;
-    }
-    .modal-head img {
-      width: 170px;
-      height: 130px;
-      object-fit: cover;
+    .modal-head { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 14px; align-items: center; }
+    .modal-head .img-wrap {
+      width: 160px;
+      height: 150px;
+      border: 1px solid var(--line-soft);
       border-radius: 12px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
     }
+    .modal-head .img-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
     .compact-specs {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 7px;
       font-size: 0.8rem;
       color: var(--muted);
       background: var(--bg);
       padding: 12px;
       border-radius: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .compact-specs b { color: var(--ink); }
-    .ml-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .ml-list { display: flex; flex-direction: column; gap: 8px; }
     .ml-row {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      border: 1px solid var(--line);
+      border: 1px solid var(--line-soft);
       border-radius: 12px;
       padding: 10px 12px;
       text-decoration: none;
       color: var(--ink);
-      transition: border-color 0.2s, transform 0.2s;
+      transition: border-color 0.18s, transform 0.18s;
     }
     .ml-row:hover { border-color: var(--ink); transform: translateX(3px); }
-    .ml-price { font-weight: 800; font-size: 0.98rem; }
+    .ml-price { font-weight: 800; font-size: 0.96rem; }
     .ml-meta { font-size: 0.78rem; color: var(--muted); }
-    .empty { color: var(--muted); font-size: 0.9rem; padding: 14px 0; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
   <header>
-    <div class="topbar">
-      <div class="brand-title" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="12" cy="12" r="9"></circle>
-          <circle cx="12" cy="12" r="4"></circle>
-          <line x1="12" y1="12" x2="18.5" y2="5.5"></line>
+    <div class="header-inner">
+      <div></div>
+      <div class="brand-title" onclick="goHome()">
+        Phone <span class="radar-italic">Radar</span>
+      </div>
+      <button class="home-btn" onclick="goHome()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 10.5L12 3l9 7.5"></path>
+          <path d="M5 9.5V20h14V9.5"></path>
         </svg>
-        Phone Radar
-      </div>
-
-      <div class="search-wrap">
-        <input id="globalSearch" type="search" placeholder="Buscar celulares o notebooks (excluye internacionales)..." />
-      </div>
-
-      <div class="store-badges">
-        <a class="badge-link" href="https://www.mercadolibre.com.ar/" target="_blank" rel="noopener">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/></svg>
-          Mercado Libre
-        </a>
-        <a class="badge-link" href="https://tiendamia.com.ar/programa/afiliados" target="_blank" rel="noopener">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-          Tiendamia
-        </a>
-      </div>
+        Inicio
+      </button>
     </div>
   </header>
 
-  <main>
-    <!-- Top 5 Trending -->
-    <section class="anim-up">
-      <h2>Más comprados del momento</h2>
-      <div id="trendingGrid" class="trending-grid"></div>
-    </section>
-
-    <!-- Brands -->
-    <section class="panel anim-up">
-      <h2>Marcas de Celulares</h2>
-      <div id="phoneBrands" class="brand-bar" style="margin-bottom:16px"></div>
-      <h2>Marcas de Notebooks</h2>
-      <div id="nbBrands" class="brand-bar"></div>
-    </section>
-
-    <!-- Finder -->
-    <section class="panel anim-up">
-      <div class="tabs">
-        <button class="tab-btn active" data-finder-tab="phone">Busca tu celular según lo que necesitás</button>
-        <button class="tab-btn" data-finder-tab="notebook">Busca tu notebook según lo que necesitás</button>
+  <div class="shell">
+    <!-- Columna Izquierda del boceto -->
+    <aside class="sidebar">
+      <div class="search-box">
+        <input id="globalSearch" type="search" placeholder="Buscar celulares y notebooks" />
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
       </div>
 
-      <div id="criteriaRow" class="criteria-row"></div>
+      <div class="side-title">Celulares</div>
+      <div id="phoneBrands" class="brand-list-1col"></div>
 
-      <button id="filterToggle" class="filter-toggle">Filtros de precio y orden ▾</button>
-      <div id="filterDrawer" class="filter-drawer">
-        <input id="minPrice" type="number" placeholder="Precio mínimo (ARS)" />
-        <input id="maxPrice" type="number" placeholder="Precio máximo (ARS)" />
-        <select id="sortBy">
-          <option value="score">Ordenar por: Mejor puntaje elegido</option>
-          <option value="priceAsc">Precio: menor a mayor</option>
-          <option value="priceDesc">Precio: mayor a menor</option>
-        </select>
-      </div>
+      <div class="side-title">Notebooks</div>
+      <div id="nbBrands" class="brand-list-2col"></div>
 
-      <div id="catalogGrid" class="cards-grid"></div>
-    </section>
+      <a class="ml-side-btn" href="https://www.mercadolibre.com.ar/" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M8 12h8M12 8v8"></path>
+        </svg>
+        Mercado Libre
+      </a>
+    </aside>
 
-    <!-- International & Refurbished -->
-    <section class="panel anim-up">
-      <h2>Internacional</h2>
-      <div class="tabs">
-        <button class="tab-btn active" data-int-tab="phone">Celulares</button>
-        <button class="tab-btn" data-int-tab="notebook">Notebooks</button>
-      </div>
-      <div id="intGrid" class="cards-grid"></div>
-    </section>
+    <!-- Columna Derecha del boceto -->
+    <main class="main-col">
+      <!-- Top 5 más comprados -->
+      <section class="top5-grid" id="top5Grid"></section>
 
-    <section class="panel anim-up">
-      <h2>Reacondicionados</h2>
-      <div class="tabs">
-        <button class="tab-btn active" data-ref-tab="phone">Celulares</button>
-        <button class="tab-btn" data-ref-tab="notebook">Notebooks</button>
-      </div>
-      <div id="refGrid" class="cards-grid"></div>
-    </section>
+      <!-- Bloques del boceto -->
+      <section class="sketch-row-2">
+        <button class="big-cta" onclick="openFinder('phone')">
+          <div class="tag">¡NUEVO!</div>
+          <h3>Busca tu celular según lo que necesitás</h3>
+        </button>
+        <button class="big-cta" onclick="openFinder('notebook')">
+          <div class="tag">¡NUEVO!</div>
+          <h3>Busca tu notebook según lo que necesitás</h3>
+        </button>
+      </section>
 
-    <!-- Monochrome Comparator -->
-    <section class="panel anim-up">
-      <h2>Comparador — Duelo / Acta Técnica</h2>
-      <div class="tabs">
-        <button class="tab-btn active" data-cmp-tab="phone">Comparar Celulares</button>
-        <button class="tab-btn" data-cmp-tab="notebook">Comparar Notebooks</button>
-      </div>
-      <div class="compare-controls">
-        <select id="cmpA"></select>
-        <select id="cmpB"></select>
-      </div>
-      <div id="cmpResult"></div>
-    </section>
-  </main>
+      <section class="sketch-row-2">
+        <div class="mini-cta-stack">
+          <button class="pill-cta" onclick="openSpecial('international')">Internacional</button>
+          <button class="pill-cta" onclick="openSpecial('refurbished')">Reacondicionados</button>
+        </div>
+        <button class="big-cta" onclick="openComparator()" style="display:flex;align-items:center;justify-content:center;text-align:center;">
+          <h3>Comparador de celulares y notebooks</h3>
+        </button>
+      </section>
+
+      <!-- Panel activo (Catálogo / Buscador) -->
+      <section id="catalogPanel" class="panel">
+        <div class="panel-head">
+          <h2 id="catalogTitle" style="font-size:1.1rem">Catálogo</h2>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <div class="tabs">
+              <button class="tab-btn active" data-type="phone" onclick="switchCatalogType('phone')">Celulares</button>
+              <button class="tab-btn" data-type="notebook" onclick="switchCatalogType('notebook')">Notebooks</button>
+            </div>
+            <button class="filter-toggle" onclick="toggleFilters()">Filtros ▾</button>
+          </div>
+        </div>
+
+        <div id="criteriaRow" class="criteria-row"></div>
+
+        <div id="filterDrawer" class="filter-drawer">
+          <input id="minPrice" type="number" placeholder="Precio mínimo (ARS)" oninput="resetPageAndRender()" />
+          <input id="maxPrice" type="number" placeholder="Precio máximo (ARS)" oninput="resetPageAndRender()" />
+          <select id="sortBy" onchange="resetPageAndRender()">
+            <option value="score">Ordenar: Mejor puntaje elegido</option>
+            <option value="priceAsc">Precio: menor a mayor</option>
+            <option value="priceDesc">Precio: mayor a menor</option>
+          </select>
+        </div>
+
+        <div id="catalogGrid" class="cards-grid"></div>
+        <div id="pager" class="pager"></div>
+      </section>
+
+      <!-- Panel Comparador -->
+      <section id="comparePanel" class="panel hidden">
+        <div class="panel-head">
+          <h2 style="font-size:1.1rem">Comparador — Duelo / Acta Técnica</h2>
+          <div class="tabs">
+            <button class="tab-btn active" data-cmp="phone" onclick="switchCompareType('phone')">Celulares</button>
+            <button class="tab-btn" data-cmp="notebook" onclick="switchCompareType('notebook')">Notebooks</button>
+          </div>
+        </div>
+        <div class="cmp-selects">
+          <select id="cmpA" onchange="drawCompare()"></select>
+          <select id="cmpB" onchange="drawCompare()"></select>
+        </div>
+        <div id="cmpResult"></div>
+      </section>
+    </main>
+  </div>
 
   <!-- Modal -->
-  <div id="modalBackdrop" class="modal-backdrop">
+  <div id="modalBackdrop" class="modal-backdrop" onclick="if(event.target===this)closeModal()">
     <div class="modal">
-      <button id="modalClose" class="modal-close">✕</button>
+      <button class="modal-close" onclick="closeModal()">✕</button>
       <div id="modalContent"></div>
     </div>
   </div>
 
-  <!-- Datos separados -->
-  <script src="phones.js"></script>
+  <!-- Bases de datos separadas -->
   <script src="notebooks.js"></script>
+  <script src="phones.js"></script>
 
   <script>
     const fmtARS = (n) =>
@@ -569,183 +674,286 @@
     ];
 
     const BRAND_LOGOS = {
-      Samsung: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="12" rx="10" ry="6"/></svg>',
-      Apple: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 7c3 0 5 2 5 5s-2 7-5 7-5-4-5-7 2-5 5-5z"/><path d="M12 7V3"/></svg>',
+      Huawei: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4l4 8H8l4-8z"/><path d="M4 16l6-2-4 5-2-3z"/><path d="M20 16l-6-2 4 5 2-3z"/></svg>',
       Motorola: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M7 16l3-8 2 5 2-5 3 8"/></svg>',
-      default: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>'
+      Apple: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 7c3 0 5 2 5 5s-2 7-5 7-5-4-5-7 2-5 5-5z"/><path d="M12 7V3"/></svg>',
+      Samsung: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="12" rx="10" ry="6"/></svg>',
+      Xiaomi: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 16V9h4v7M16 9v7"/></svg>',
+      Redmi: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 16V8h4a2 2 0 010 4H9m4 0l3 4"/></svg>',
+      POCO: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M10 15V9h3a2 2 0 010 4h-3"/></svg>',
+      Vivo: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8l6 9 6-9"/></svg>',
+      "Google Pixel": '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 12h6"/></svg>',
+      default: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg>'
     };
 
-    const state = {
-      finderTab: "phone",
-      selectedBrand: "",
-      selectedCriteria: ["camara", "bateria"],
-      intTab: "phone",
-      refTab: "phone",
-      cmpTab: "phone",
-      search: ""
-    };
+    // Fallback SVG limpio sobre fondo blanco (nunca cruza fotos de otra marca)
+    function placeholderDataUri(item) {
+      const label = (item.name || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").slice(0, 26);
+      const isPhone = item.type === "phone";
+      const svg = isPhone
+        ? `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="200" viewBox="0 0 240 200">
+            <rect width="240" height="200" fill="#ffffff"/>
+            <rect x="64" y="22" width="56" height="122" rx="10" fill="#f3f4f6" stroke="#111827" stroke-width="2.5"/>
+            <circle cx="78" cy="40" r="4" fill="#111827"/><circle cx="78" cy="52" r="4" fill="#111827"/>
+            <rect x="112" y="22" width="62" height="122" rx="10" fill="#ffffff" stroke="#111827" stroke-width="2.5"/>
+            <rect x="118" y="30" width="50" height="106" rx="5" fill="#e5e7eb"/>
+            <text x="120" y="170" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#111827">${item.brand}</text>
+            <text x="120" y="186" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#4b5563">${label}</text>
+          </svg>`
+        : `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="200" viewBox="0 0 240 200">
+            <rect width="240" height="200" fill="#ffffff"/>
+            <rect x="42" y="36" width="156" height="96" rx="8" fill="#ffffff" stroke="#111827" stroke-width="2.5"/>
+            <rect x="50" y="44" width="140" height="80" rx="4" fill="#e5e7eb"/>
+            <path d="M22 132h196l-10 14H32l-10-14z" fill="#f3f4f6" stroke="#111827" stroke-width="2"/>
+            <text x="120" y="170" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#111827">${item.brand}</text>
+            <text x="120" y="186" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#4b5563">${label}</text>
+          </svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    function itemImgTag(item) {
+      const fb = placeholderDataUri(item);
+      return `<img src="${item.image}" alt="${item.name}" loading="lazy" onerror="this.onerror=null;this.src='${fb}'" />`;
+    }
 
     const PHONES = window.PHONES || [];
     const NOTEBOOKS = window.NOTEBOOKS || [];
+    const PAGE_SIZE = 24;
 
-    function renderTrending() {
+    const state = {
+      type: "phone",
+      mode: "normal", // normal | international | refurbished
+      brand: "",
+      search: "",
+      criteria: ["camara", "bateria"],
+      cmpType: "phone",
+      page: 1
+    };
+
+    function renderTop5() {
       const top5 = PHONES.filter((p) => p.trending).slice(0, 5);
-      document.getElementById("trendingGrid").innerHTML = top5
+      document.getElementById("top5Grid").innerHTML = top5
         .map(
           (p) => `
-        <div class="trend-card" onclick="openModal('${p.id}','phone')">
-          <img src="${p.image}" alt="${p.name}" loading="lazy" />
-          <div class="info">
-            <div class="name">${p.name}</div>
-            <div class="price">Desde ${fmtARS(p.mlListings[0].priceArs)}</div>
+        <div class="top-card" onclick="openModal('${p.id}','phone')">
+          <div class="img-wrap">${itemImgTag(p)}</div>
+          <div class="meta">
+            <div class="t-name">${p.name}</div>
+            <div class="t-price">desde ${fmtARS(p.mlListings[0].priceArs)}</div>
           </div>
         </div>`
         )
         .join("");
     }
 
-    function renderBrands() {
-      const pBrands = [...new Set(PHONES.map((p) => p.brand))];
-      const nBrands = [...new Set(NOTEBOOKS.map((n) => n.brand))];
+    function renderSidebarBrands() {
+      const phoneOrder = ["Huawei", "Motorola", "Apple", "Samsung", "Xiaomi", "Redmi", "POCO", "Vivo", "Google Pixel"];
+      const nbOrder = ["Lenovo", "Samsung", "HP", "Acer", "Apple", "MSI", "Dell", "EXO", "ASUS", "Gigabyte"];
+
       const build = (list, type) =>
         list
           .map(
             (b) => `
-        <button class="brand-chip ${state.selectedBrand === b && state.finderTab === type ? "active" : ""}"
+        <button class="brand-btn ${state.type === type && state.brand === b ? "active" : ""}"
                 onclick="selectBrand('${b}','${type}')">
           ${BRAND_LOGOS[b] || BRAND_LOGOS.default}
           <span>${b}</span>
         </button>`
           )
           .join("");
-      document.getElementById("phoneBrands").innerHTML = build(pBrands, "phone");
-      document.getElementById("nbBrands").innerHTML = build(nBrands, "notebook");
+
+      document.getElementById("phoneBrands").innerHTML = build(phoneOrder, "phone");
+      document.getElementById("nbBrands").innerHTML = build(nbOrder, "notebook");
     }
 
     window.selectBrand = function (brand, type) {
-      if (state.selectedBrand === brand && state.finderTab === type) {
-        state.selectedBrand = "";
+      document.getElementById("catalogPanel").classList.remove("hidden");
+      document.getElementById("comparePanel").classList.add("hidden");
+      state.mode = "normal";
+      if (state.type === type && state.brand === brand) {
+        state.brand = "";
       } else {
-        state.finderTab = type;
-        state.selectedBrand = brand;
-        state.selectedCriteria = type === "phone" ? ["camara", "bateria"] : ["oficina", "bateria"];
-        syncTabUI("[data-finder-tab]", type);
+        state.type = type;
+        state.brand = brand;
+        state.criteria = type === "phone" ? ["camara", "bateria"] : ["oficina", "bateria"];
       }
-      renderBrands();
+      state.page = 1;
+      syncTabs();
+      renderSidebarBrands();
+      renderCriteria();
+      renderCatalog();
+      document.getElementById("catalogPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    window.goHome = function () {
+      state.brand = "";
+      state.mode = "normal";
+      state.search = "";
+      state.page = 1;
+      document.getElementById("globalSearch").value = "";
+      document.getElementById("catalogPanel").classList.remove("hidden");
+      document.getElementById("comparePanel").classList.add("hidden");
+      renderSidebarBrands();
+      renderCatalog();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.openFinder = function (type) {
+      document.getElementById("catalogPanel").classList.remove("hidden");
+      document.getElementById("comparePanel").classList.add("hidden");
+      state.type = type;
+      state.mode = "normal";
+      state.brand = "";
+      state.page = 1;
+      state.criteria = type === "phone" ? ["camara", "bateria"] : ["oficina", "bateria"];
+      syncTabs();
+      renderSidebarBrands();
+      renderCriteria();
+      renderCatalog();
+      document.getElementById("catalogPanel").scrollIntoView({ behavior: "smooth" });
+    };
+
+    window.openSpecial = function (mode) {
+      document.getElementById("catalogPanel").classList.remove("hidden");
+      document.getElementById("comparePanel").classList.add("hidden");
+      state.mode = mode;
+      state.type = "phone";
+      state.brand = "";
+      state.page = 1;
+      syncTabs();
+      renderSidebarBrands();
+      renderCriteria();
+      renderCatalog();
+      document.getElementById("catalogPanel").scrollIntoView({ behavior: "smooth" });
+    };
+
+    window.switchCatalogType = function (type) {
+      state.type = type;
+      state.brand = "";
+      state.page = 1;
+      state.criteria = type === "phone" ? ["camara", "bateria"] : ["oficina", "bateria"];
+      syncTabs();
+      renderSidebarBrands();
       renderCriteria();
       renderCatalog();
     };
 
-    function syncTabUI(selector, val) {
-      document.querySelectorAll(selector).forEach((btn) => {
-        const key = Object.keys(btn.dataset)[0];
-        btn.classList.toggle("active", btn.dataset[key] === val);
-      });
+    function syncTabs() {
+      document.querySelectorAll("[data-type]").forEach((b) =>
+        b.classList.toggle("active", b.dataset.type === state.type)
+      );
+      document.querySelectorAll("[data-cmp]").forEach((b) =>
+        b.classList.toggle("active", b.dataset.cmp === state.cmpType)
+      );
     }
 
     function renderCriteria() {
-      const list = state.finderTab === "phone" ? PHONE_CRITERIA : NB_CRITERIA;
+      const list = state.type === "phone" ? PHONE_CRITERIA : NB_CRITERIA;
       document.getElementById("criteriaRow").innerHTML = list
         .map(
           (c) => `
-        <button class="crit-btn ${state.selectedCriteria.includes(c.key) ? "active" : ""}"
+        <button class="crit-btn ${state.criteria.includes(c.key) ? "active" : ""}"
                 onclick="toggleCriterion('${c.key}')">${c.label}</button>`
         )
         .join("");
     }
 
     window.toggleCriterion = function (key) {
-      if (state.selectedCriteria.includes(key)) {
-        state.selectedCriteria = state.selectedCriteria.filter((k) => k !== key);
-      } else {
-        state.selectedCriteria.push(key);
-      }
+      if (state.criteria.includes(key)) state.criteria = state.criteria.filter((k) => k !== key);
+      else state.criteria.push(key);
+      state.page = 1;
       renderCriteria();
       renderCatalog();
     };
 
-    function avgSelectedScore(item) {
-      const keys = state.selectedCriteria;
-      if (!keys.length) {
-        const vals = Object.values(item.scores);
-        return vals.reduce((a, b) => a + b, 0) / vals.length;
-      }
-      return keys.reduce((sum, k) => sum + (item.scores[k] || 0), 0) / keys.length;
-    }
+    window.toggleFilters = function () {
+      document.getElementById("filterDrawer").classList.toggle("open");
+    };
 
-    function cardHTML(item) {
-      const scoreList = state.selectedCriteria.length
-        ? state.selectedCriteria
-        : Object.keys(item.scores).slice(0, 2);
-      const specs =
-        item.type === "phone"
-          ? `RAM: ${item.ramMin}–${item.ramMax} GB · Alm.: ${item.storageMin}–${item.storageMax} GB<br>${item.processor}`
-          : `RAM: ${item.ramGb} GB · ${item.storageGb} GB ${item.storageType}<br>${item.processor} · ${item.batteryHours} hs`;
+    window.resetPageAndRender = function () {
+      state.page = 1;
+      renderCatalog();
+    };
 
-      const pills = scoreList
-        .map((k) => `<span class="score-pill">${k.toUpperCase()}: ${item.scores[k]}/100</span>`)
-        .join("");
-
-      return `
-        <div class="item-card" onclick="openModal('${item.id}','${item.type}')">
-          <img src="${item.image}" alt="${item.name}" loading="lazy" />
-          <div class="body">
-            <div class="title">${item.name}</div>
-            <div class="price">${fmtARS(item.mlListings[0].priceArs)}</div>
-            <div class="mini-specs">${specs}</div>
-            <div class="score-pills">${pills}</div>
-          </div>
-        </div>`;
+    function avgScore(item) {
+      const keys = state.criteria.length ? state.criteria : Object.keys(item.scores);
+      return keys.reduce((s, k) => s + (item.scores[k] || 0), 0) / keys.length;
     }
 
     function renderCatalog() {
-      const source = state.finderTab === "phone" ? PHONES : NOTEBOOKS;
+      const src = state.type === "phone" ? PHONES : NOTEBOOKS;
       const minP = Number(document.getElementById("minPrice").value) || 0;
       const maxP = Number(document.getElementById("maxPrice").value) || Infinity;
       const sortBy = document.getElementById("sortBy").value;
       const q = state.search.trim().toLowerCase();
 
-      // Al buscar: excluye internacionales y reacondicionados
-      let list = source.filter((item) => !item.international && !item.refurbished);
-      if (state.selectedBrand) {
-        list = list.filter((i) => i.brand === state.selectedBrand);
-      }
-      if (q) {
-        list = list.filter(
-          (i) => i.name.toLowerCase().includes(q) || i.processor.toLowerCase().includes(q)
-        );
-      }
+      let list = src.filter((i) => {
+        if (state.mode === "international") return i.international;
+        if (state.mode === "refurbished") return i.refurbished;
+        return !i.international && !i.refurbished;
+      });
+
+      if (state.brand) list = list.filter((i) => i.brand === state.brand);
+      if (q) list = list.filter((i) => i.name.toLowerCase().includes(q) || i.processor.toLowerCase().includes(q));
       list = list.filter((i) => i.mlListings[0].priceArs >= minP && i.mlListings[0].priceArs <= maxP);
 
       if (sortBy === "priceAsc") list.sort((a, b) => a.mlListings[0].priceArs - b.mlListings[0].priceArs);
       else if (sortBy === "priceDesc") list.sort((a, b) => b.mlListings[0].priceArs - a.mlListings[0].priceArs);
-      else list.sort((a, b) => avgSelectedScore(b) - avgSelectedScore(a));
+      else list.sort((a, b) => avgScore(b) - avgScore(a));
 
-      document.getElementById("catalogGrid").innerHTML = list.length
-        ? list.map(cardHTML).join("")
-        : `<div class="empty">No se encontraron equipos con esos filtros.</div>`;
-    }
+      const modeLabel =
+        state.mode === "international"
+          ? "Internacional"
+          : state.mode === "refurbished"
+          ? "Reacondicionados"
+          : state.brand || (state.type === "phone" ? "Celulares" : "Notebooks");
+      document.getElementById("catalogTitle").textContent = `${modeLabel} (${list.length})`;
 
-    function renderSpecialGrids() {
-      const intList = (state.intTab === "phone" ? PHONES : NOTEBOOKS).filter((i) => i.international);
-      document.getElementById("intGrid").innerHTML = intList.length
-        ? intList.map(cardHTML).join("")
-        : `<div class="empty">No hay equipos internacionales cargados.</div>`;
+      const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+      if (state.page > totalPages) state.page = totalPages;
+      const pageItems = list.slice((state.page - 1) * PAGE_SIZE, state.page * PAGE_SIZE);
 
-      const refList = (state.refTab === "phone" ? PHONES : NOTEBOOKS).filter((i) => i.refurbished);
-      document.getElementById("refGrid").innerHTML = refList.length
-        ? refList.map(cardHTML).join("")
-        : `<div class="empty">No hay equipos reacondicionados cargados.</div>`;
+      document.getElementById("catalogGrid").innerHTML = pageItems.length
+        ? pageItems
+            .map((item) => {
+              const specs =
+                item.type === "phone"
+                  ? `RAM: ${item.ramMin}–${item.ramMax} GB · Alm.: ${item.storageMin}–${item.storageMax} GB<br>${item.processor}`
+                  : `RAM: ${item.ramGb} GB · ${item.storageGb} GB ${item.storageType}<br>${item.processor} · ${item.batteryHours} hs`;
+              const keys = state.criteria.length ? state.criteria : Object.keys(item.scores).slice(0, 2);
+              const pills = keys
+                .map((k) => `<span class="score-pill">${k.toUpperCase()}: ${item.scores[k]}/100</span>`)
+                .join("");
+              return `
+              <div class="item-card" onclick="openModal('${item.id}','${item.type}')">
+                <div class="img-wrap">${itemImgTag(item)}</div>
+                <div class="body">
+                  <div class="title">${item.name}</div>
+                  <div class="price">${fmtARS(item.mlListings[0].priceArs)}</div>
+                  <div class="mini-specs">${specs}</div>
+                  <div class="score-pills">${pills}</div>
+                </div>
+              </div>`;
+            })
+            .join("")
+        : `<p style="color:var(--muted);font-size:0.9rem">No se encontraron equipos con esos filtros.</p>`;
+
+      document.getElementById("pager").innerHTML =
+        totalPages > 1
+          ? `
+        <button ${state.page === 1 ? "disabled" : ""} onclick="state.page--;renderCatalog()">Anterior</button>
+        <span style="font-size:0.85rem;font-weight:600">Página ${state.page} de ${totalPages}</span>
+        <button ${state.page === totalPages ? "disabled" : ""} onclick="state.page++;renderCatalog()">Siguiente</button>`
+          : "";
     }
 
     // Modal con características compactas + publicaciones de Mercado Libre ordenadas de menor a mayor
     window.openModal = function (id, type) {
       const item = (type === "phone" ? PHONES : NOTEBOOKS).find((x) => x.id === id);
       if (!item) return;
-
       const sortedMl = [...item.mlListings].sort((a, b) => a.priceArs - b.priceArs);
 
-      const specsHtml =
+      const specs =
         type === "phone"
           ? `
           <div><b>RAM:</b> ${item.ramMin}–${item.ramMax} GB</div>
@@ -760,12 +968,12 @@
           <div><b>RAM:</b> ${item.ramGb} GB</div>
           <div><b>Almacenamiento:</b> ${item.storageGb} GB ${item.storageType}</div>
           <div><b>Procesador:</b> ${item.processor}</div>
-          <div><b>Batería:</b> ${item.batteryHours} horas estimadas</div>
+          <div><b>Batería:</b> ${item.batteryHours} horas</div>
           <div><b>Pantalla:</b> ${item.screenDetail} (${item.screenType})</div>
           <div><b>Extras:</b> ${item.extras}</div>
           <div><b>Año:</b> ${item.year}</div>`;
 
-      const mlHtml = sortedMl
+      const mlRows = sortedMl
         .map(
           (m) => `
         <a class="ml-row" href="${m.url}" target="_blank" rel="noopener">
@@ -780,25 +988,43 @@
 
       document.getElementById("modalContent").innerHTML = `
         <div class="modal-head">
-          <img src="${item.image}" alt="${item.name}" />
+          <div class="img-wrap">${itemImgTag(item)}</div>
           <div>
-            <h2 style="margin-bottom:4px">${item.name}</h2>
-            <div style="font-size:1.25rem;font-weight:800">Desde ${fmtARS(sortedMl[0].priceArs)}</div>
-            <div style="font-size:0.85rem;color:var(--muted);margin-top:4px">${item.brand} · ${item.year}</div>
+            <h2 style="font-size:1.25rem">${item.name}</h2>
+            <div style="font-size:1.2rem;font-weight:800;margin-top:4px">Desde ${fmtARS(sortedMl[0].priceArs)}</div>
+            <div style="font-size:0.84rem;color:var(--muted);margin-top:2px">${item.brand} · ${item.year}</div>
           </div>
         </div>
-        <div class="compact-specs">${specsHtml}</div>
-        <h3 style="font-size:0.98rem;margin-bottom:8px">Publicaciones en Mercado Libre (menor a mayor precio)</h3>
-        <div class="ml-list">${mlHtml}</div>`;
+        <div class="compact-specs">${specs}</div>
+        <h3 style="font-size:0.96rem;margin-bottom:8px">Publicaciones en Mercado Libre (menor a mayor)</h3>
+        <div class="ml-list">${mlRows}</div>`;
       document.getElementById("modalBackdrop").classList.add("open");
     };
+    window.closeModal = function () {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    };
 
-    // Comparador monocromático
+    // Comparador monocromático con PRECIO
     const SCREEN_RANK = { OLED: 95, "Mini-LED": 90, IPS: 78, LCD: 62 };
 
+    window.openComparator = function () {
+      document.getElementById("catalogPanel").classList.add("hidden");
+      document.getElementById("comparePanel").classList.remove("hidden");
+      populateCompareSelects();
+      document.getElementById("comparePanel").scrollIntoView({ behavior: "smooth" });
+    };
+
+    window.switchCompareType = function (type) {
+      state.cmpType = type;
+      syncTabs();
+      populateCompareSelects();
+    };
+
     function populateCompareSelects() {
-      const list = state.cmpTab === "phone" ? PHONES : NOTEBOOKS;
-      const opts = list.map((i) => `<option value="${i.id}">${i.name} (${fmtARS(i.mlListings[0].priceArs)})</option>`).join("");
+      const list = state.cmpType === "phone" ? PHONES : NOTEBOOKS;
+      const opts = list
+        .map((i) => `<option value="${i.id}">${i.name} — ${fmtARS(i.mlListings[0].priceArs)}</option>`)
+        .join("");
       const a = document.getElementById("cmpA");
       const b = document.getElementById("cmpB");
       a.innerHTML = opts;
@@ -808,10 +1034,13 @@
     }
 
     window.drawCompare = function () {
-      const list = state.cmpTab === "phone" ? PHONES : NOTEBOOKS;
+      const list = state.cmpType === "phone" ? PHONES : NOTEBOOKS;
       const A = list.find((i) => i.id === document.getElementById("cmpA").value);
       const B = list.find((i) => i.id === document.getElementById("cmpB").value);
       if (!A || !B) return;
+
+      const pA = A.mlListings[0].priceArs;
+      const pB = B.mlListings[0].priceArs;
 
       let rows = [];
       let winsA = [];
@@ -819,105 +1048,61 @@
       let sumA = 0;
       let sumB = 0;
 
-      const addMetric = (label, txtA, txtB, numA, numB) => {
-        sumA += numA;
-        sumB += numB;
-        let winner = "Empate";
-        if (numA > numB) { winner = A.name; winsA.push(label); }
-        else if (numB > numA) { winner = B.name; winsB.push(label); }
-        rows.push(`<tr><td><b>${label}</b></td><td>${txtA}</td><td>${txtB}</td><td>${winner}</td></tr>`);
+      const add = (label, tA, tB, nA, nB) => {
+        sumA += nA;
+        sumB += nB;
+        let w = "Empate";
+        if (nA > nB) { w = A.name; winsA.push(label); }
+        else if (nB > nA) { w = B.name; winsB.push(label); }
+        rows.push(`<tr><td><b>${label}</b></td><td>${tA}</td><td>${tB}</td><td>${w}</td></tr>`);
       };
 
-      if (state.cmpTab === "phone") {
-        addMetric("RAM", `${A.ramMin}–${A.ramMax} GB`, `${B.ramMin}–${B.ramMax} GB`, A.ramMax, B.ramMax);
-        addMetric("Almacenamiento", `${A.storageMin}–${A.storageMax} GB`, `${B.storageMin}–${B.storageMax} GB`, A.storageMax, B.storageMax);
-        addMetric("Procesador", A.processor, B.processor, A.scores.gaming, B.scores.gaming);
-        addMetric("Batería", `${A.batteryMah} mAh`, `${B.batteryMah} mAh`, A.batteryMah / 70, B.batteryMah / 70);
-        addMetric("Cámara", `${A.scores.camara}/100`, `${B.scores.camara}/100`, A.scores.camara, B.scores.camara);
-        addMetric("Pantalla", `${A.scores.pantalla}/100`, `${B.scores.pantalla}/100`, A.scores.pantalla, B.scores.pantalla);
+      // Precio: gana el más barato
+      add("Precio", fmtARS(pA), fmtARS(pB), 100 - pA / Math.max(pA, pB) * 100, 100 - pB / Math.max(pA, pB) * 100);
+
+      if (state.cmpType === "phone") {
+        add("RAM", `${A.ramMin}–${A.ramMax} GB`, `${B.ramMin}–${B.ramMax} GB`, A.ramMax * 6, B.ramMax * 6);
+        add("Almacenamiento", `${A.storageMin}–${A.storageMax} GB`, `${B.storageMin}–${B.storageMax} GB`, A.storageMax / 12, B.storageMax / 12);
+        add("Procesador", A.processor, B.processor, A.scores.gaming, B.scores.gaming);
+        add("Batería", `${A.batteryMah} mAh`, `${B.batteryMah} mAh`, A.batteryMah / 65, B.batteryMah / 65);
+        add("Cámara", `${A.scores.camara}/100`, `${B.scores.camara}/100`, A.scores.camara, B.scores.camara);
+        add("Pantalla", `${A.scores.pantalla}/100`, `${B.scores.pantalla}/100`, A.scores.pantalla, B.scores.pantalla);
       } else {
-        // Regla de notebooks: más capacidad HDD le gana igual en almacenamiento
-        addMetric("Almacenamiento", `${A.storageGb} GB ${A.storageType}`, `${B.storageGb} GB ${B.storageType}`, A.storageGb, B.storageGb);
-        addMetric("Procesador", A.processor, B.processor, A.scores.oficina + A.scores.gaming, B.scores.oficina + B.scores.gaming);
-        addMetric("Batería (horas)", `${A.batteryHours} hs`, `${B.batteryHours} hs`, A.batteryHours * 5, B.batteryHours * 5);
-        addMetric("Tipo de pantalla", A.screenType, B.screenType, SCREEN_RANK[A.screenType] || 70, SCREEN_RANK[B.screenType] || 70);
+        // Regla notebooks: más almacenamiento HDD le gana igual en capacidad
+        add("Almacenamiento", `${A.storageGb} GB ${A.storageType}`, `${B.storageGb} GB ${B.storageType}`, A.storageGb / 12, B.storageGb / 12);
+        add("Procesador", A.processor, B.processor, (A.scores.oficina + A.scores.gaming) / 2, (B.scores.oficina + B.scores.gaming) / 2);
+        add("Batería (horas)", `${A.batteryHours} hs`, `${B.batteryHours} hs`, A.batteryHours * 5, B.batteryHours * 5);
+        add("Tipo de pantalla", A.screenType, B.screenType, SCREEN_RANK[A.screenType] || 70, SCREEN_RANK[B.screenType] || 70);
       }
 
-      const overallWinner =
-        sumA > sumB ? A.name : sumB > sumA ? B.name : "Empate técnico";
-
+      const winner = sumA > sumB ? A.name : sumB > sumA ? B.name : "Empate técnico";
       document.getElementById("cmpResult").innerHTML = `
         <table class="duel-table">
           <thead><tr><th>Categoría</th><th>${A.name}</th><th>${B.name}</th><th>Gana</th></tr></thead>
           <tbody>${rows.join("")}</tbody>
         </table>
         <div class="duel-summary">
-          <b>Ganador por promedio general: ${overallWinner}</b><br>
+          <b>Ganador por promedio general: ${winner}</b><br>
           ${A.name} ganó en: ${winsA.length ? winsA.join(", ") : "ninguna categoría"}.<br>
           ${B.name} ganó en: ${winsB.length ? winsB.join(", ") : "ninguna categoría"}.
         </div>`;
     };
 
-    window.initHome = function () {
-      renderTrending();
-      renderBrands();
-      renderCriteria();
-      renderCatalog();
-      renderSpecialGrids();
-      populateCompareSelects();
-    };
-
-    // Eventos
     document.getElementById("globalSearch").addEventListener("input", (e) => {
       state.search = e.target.value;
+      state.page = 1;
+      document.getElementById("catalogPanel").classList.remove("hidden");
+      document.getElementById("comparePanel").classList.add("hidden");
       renderCatalog();
     });
-    document.getElementById("filterToggle").addEventListener("click", () => {
-      document.getElementById("filterDrawer").classList.toggle("open");
-    });
-    ["minPrice", "maxPrice", "sortBy"].forEach((id) =>
-      document.getElementById(id).addEventListener("input", renderCatalog)
-    );
-    document.querySelectorAll("[data-finder-tab]").forEach((btn) =>
-      btn.addEventListener("click", () => {
-        state.finderTab = btn.dataset.finderTab;
-        state.selectedBrand = "";
-        state.selectedCriteria = state.finderTab === "phone" ? ["camara", "bateria"] : ["oficina", "bateria"];
-        syncTabUI("[data-finder-tab]", state.finderTab);
-        renderBrands();
-        renderCriteria();
-        renderCatalog();
-      })
-    );
-    document.querySelectorAll("[data-int-tab]").forEach((btn) =>
-      btn.addEventListener("click", () => {
-        state.intTab = btn.dataset.intTab;
-        syncTabUI("[data-int-tab]", state.intTab);
-        renderSpecialGrids();
-      })
-    );
-    document.querySelectorAll("[data-ref-tab]").forEach((btn) =>
-      btn.addEventListener("click", () => {
-        state.refTab = btn.dataset.refTab;
-        syncTabUI("[data-ref-tab]", state.refTab);
-        renderSpecialGrids();
-      })
-    );
-    document.querySelectorAll("[data-cmp-tab]").forEach((btn) =>
-      btn.addEventListener("click", () => {
-        state.cmpTab = btn.dataset.cmpTab;
-        syncTabUI("[data-cmp-tab]", state.cmpTab);
-        populateCompareSelects();
-      })
-    );
-    document.getElementById("cmpA").addEventListener("change", drawCompare);
-    document.getElementById("cmpB").addEventListener("change", drawCompare);
-    document.getElementById("modalClose").addEventListener("click", () => {
-      document.getElementById("modalBackdrop").classList.remove("open");
-    });
-    document.getElementById("modalBackdrop").addEventListener("click", (e) => {
-      if (e.target.id === "modalBackdrop") e.target.classList.remove("open");
-    });
+
+    window.initHome = function () {
+      renderTop5();
+      renderSidebarBrands();
+      renderCriteria();
+      renderCatalog();
+      populateCompareSelects();
+    };
 
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", window.initHome, { once: true });
