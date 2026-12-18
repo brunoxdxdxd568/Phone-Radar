@@ -1957,3 +1957,445 @@ document.addEventListener('DOMContentLoaded',loadData);
 
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>Phone Radar | Encontrá tu próximo dispositivo</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,700&display=swap');
+:root{--green:#155b32;--green-dark:#103f25;--green-light:#eaf2ec;--black:#171717;--gray:#777;--border:#e7e9e7;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#fff;color:var(--black);font-family:'Barlow Condensed',sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}a{text-decoration:none;color:inherit}
+header{height:76px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:center;position:sticky;top:0;background:rgba(255,255,255,.97);z-index:100}
+.logo{font-size:35px;font-weight:900;letter-spacing:-1.8px;color:#111}.logo span{color:var(--green);font-family:'Playfair Display',serif;font-style:italic;font-weight:700;margin-left:4px}
+.home-button{position:absolute;right:30px;width:42px;height:42px;border:1px solid var(--border);background:white;border-radius:12px;color:var(--green);display:grid;place-items:center;font-size:22px}
+.home-button:hover{background:var(--green);color:white}
+.layout{display:grid;grid-template-columns:255px minmax(0,1fr);min-height:calc(100vh - 76px)}
+.sidebar{border-right:1px solid var(--border);padding:24px 19px;background:#fff}
+.side-search{position:relative;margin-bottom:25px}.side-search input{width:100%;height:45px;border:1px solid #dfe4df;border-radius:25px;padding:0 42px 0 15px;outline:none;font-size:17px}.side-search input:focus{border-color:var(--green)}
+.search-icon{position:absolute;right:15px;top:11px;color:var(--green);font-size:19px}
+.side-title{color:var(--green);font-size:22px;font-weight:800;margin:22px 0 10px}
+.brand-list{display:grid;grid-template-columns:1fr 1fr;gap:3px 8px}
+.brand-list button{background:transparent;border:0;border-radius:7px;text-align:left;padding:5px;display:flex;align-items:center;gap:7px;color:var(--green-dark);font-size:18px;font-weight:700}
+.brand-list button:hover,.brand-list button.active{background:var(--green-light);color:var(--green)}
+.brand-logo{width:23px;height:23px;object-fit:contain;flex:0 0 23px}
+.market-link{margin-top:27px;display:flex;align-items:center;justify-content:center;gap:9px;background:#f5f5f5;padding:12px;border-radius:10px;font-size:19px;font-weight:800;color:#333}
+.market-link:hover{background:var(--green-light)}
+main{min-width:0;padding:26px 30px 60px}
+.section-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px;gap:12px}
+.section-heading h2{font-size:25px;font-weight:800}.section-heading p{font-size:15px;color:var(--gray)}
+.popular-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px;margin-bottom:31px}
+.popular-card{min-width:0;height:220px;border:1px solid var(--border);border-radius:17px;overflow:hidden;background:white;display:flex;flex-direction:column;transition:.2s;cursor:pointer}
+.popular-card:hover,.device-card:hover{border-color:var(--green);transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.06)}
+.popular-image{height:145px;width:100%;padding:12px;background:white;display:flex;align-items:center;justify-content:center}
+.popular-image img{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}
+.popular-info{padding:9px 12px;border-top:1px solid var(--border)}.popular-info h3{font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.popular-info p{color:var(--green);font-size:16px;font-weight:800}
+.smart-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:18px}
+.smart-card{min-height:150px;padding:23px 27px;border:1px solid #dfe7e0;border-radius:18px;background:white;text-align:left;transition:.2s;position:relative;overflow:hidden}
+.smart-card:hover{border-color:var(--green);background:#fbfdfb;transform:translateY(-2px)}
+.new-label{color:var(--green);font-size:22px;font-weight:900;display:block;margin-bottom:8px}
+.smart-card h2{color:var(--green-dark);font-size:26px;line-height:1.15;font-weight:800;max-width:300px}.smart-card p{margin-top:7px;color:var(--gray);font-size:15px}
+.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:36px}
+.quick-button{height:65px;border:1px solid var(--border);background:white;border-radius:16px;font-size:23px;font-weight:800;color:var(--green-dark)}
+.quick-button:hover{background:var(--green);color:white}
+.content-section{margin-top:38px;scroll-margin-top:95px}.content-section h2{font-size:28px;font-weight:900;margin-bottom:7px}
+.subtitle{color:var(--gray);font-size:17px;margin-bottom:18px}
+.empty-state{border:1px dashed #d6ded7;border-radius:14px;padding:28px 15px;text-align:center;color:#777;font-size:18px}
+.catalog-section{display:none;margin-top:25px}.catalog-section.visible{display:block}
+.catalog-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:17px 0}
+.catalog-toolbar input,.catalog-toolbar select{min-height:41px;padding:8px 12px;border:1px solid var(--border);border-radius:9px;background:white;outline:none;font-size:16px}
+.catalog-toolbar input{flex:1;min-width:180px}.catalog-toolbar input:focus,.catalog-toolbar select:focus{border-color:var(--green)}
+.preferences{border:1px solid var(--border);border-radius:15px;padding:16px;margin:16px 0 18px;background:#fcfdfc}
+.preferences-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.preferences-head h3{font-size:21px;color:var(--green-dark)}
+.preferences-head span{font-size:14px;color:var(--gray)}
+.preference-buttons{display:flex;flex-wrap:wrap;gap:9px}
+.preference-btn{border:1px solid #d9e2da;background:#fff;border-radius:22px;padding:9px 16px;font-size:17px;font-weight:700;color:#3d4c41;transition:.15s}
+.preference-btn:hover{border-color:var(--green)}
+.preference-btn.selected{background:var(--green);border-color:var(--green);color:#fff}
+.preference-note{font-size:14px;color:var(--gray);margin-top:11px}
+.catalog-meta{font-size:15px;color:var(--gray);margin:5px 0 12px}
+.catalog-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.device-card{border:1px solid var(--border);border-radius:13px;overflow:hidden;background:white;transition:.2s;cursor:pointer;min-width:0}
+.device-image{height:165px;padding:12px;display:flex;align-items:center;justify-content:center;background:#fff}
+.device-image img{width:100%;height:100%;object-fit:contain}
+.device-info{border-top:1px solid var(--border);padding:12px}
+.device-info h3{font-size:19px;font-weight:800;line-height:1.1}.device-info p{color:var(--gray);font-size:15px;margin-top:3px}
+.device-price{color:var(--green);font-weight:800;font-size:18px;margin-top:9px}
+.device-score{display:inline-block;background:var(--green-light);color:var(--green);border-radius:6px;padding:3px 7px;font-size:14px;font-weight:800;margin-top:7px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;display:none;align-items:center;justify-content:center;padding:18px}
+.modal.open{display:flex}.modal-content{background:white;width:100%;max-width:780px;max-height:90vh;overflow-y:auto;border-radius:18px;padding:25px;position:relative}
+.close-modal{position:absolute;top:15px;right:17px;width:35px;height:35px;border:0;border-radius:50%;background:#f1f1f1;font-size:22px}
+.modal-device{display:grid;grid-template-columns:220px 1fr;gap:25px;margin-top:15px}
+.modal-device img{width:100%;height:230px;object-fit:contain}.modal-device h2{font-size:29px;margin-bottom:8px}.modal-device p{font-size:17px;margin:5px 0;color:#555}
+.modal-price{color:var(--green);font-size:23px;font-weight:900;margin-top:12px}
+.market-publications{margin-top:25px;border-top:1px solid var(--border);padding-top:17px}.market-publications h3{font-size:22px;margin-bottom:12px}
+.primary-button{background:var(--green);color:white;border:0;padding:10px 19px;border-radius:8px;font-size:17px;font-weight:800}.primary-button:hover{background:var(--green-dark)}
+.comparator-box{border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-top:18px}
+.comparator-controls{padding:17px;display:grid;grid-template-columns:1fr 1fr auto;gap:12px;border-bottom:1px solid var(--border)}
+.comparator-controls select{min-width:0;padding:11px;border:1px solid var(--border);border-radius:8px;background:white}
+.comparison-result{padding:18px;overflow-x:auto}.comparison-table{width:100%;border-collapse:collapse;min-width:400px;font-size:17px}
+.comparison-table th,.comparison-table td{border-bottom:1px solid var(--border);padding:12px;text-align:center}
+.comparison-table th:first-child,.comparison-table td:first-child{text-align:left;font-weight:800}
+.comparison-verdict{padding:17px;background:#f7f8f7;font-size:19px;font-weight:800;margin-top:15px;border-radius:10px}
+footer{border-top:1px solid var(--border);margin-top:55px;padding:25px;text-align:center;color:#888;font-size:15px}footer strong{color:var(--green)}
+@media(max-width:1100px){.layout{grid-template-columns:220px minmax(0,1fr)}main{padding:22px 18px}.catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:750px){header{height:65px}.logo{font-size:29px}.layout{display:block}.sidebar{border-right:0;border-bottom:1px solid var(--border);padding:15px}.brand-list{grid-template-columns:repeat(3,1fr)}.side-title{font-size:19px}.market-link{margin-top:15px}main{padding:20px 14px}.popular-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.popular-card:nth-child(n+5){display:none}.smart-grid,.quick-grid{grid-template-columns:1fr;gap:12px}.smart-card{min-height:130px}.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.comparator-controls,.modal-device{grid-template-columns:1fr}.modal-device img{height:180px}.home-button{right:12px;width:35px;height:35px}}
+@media(max-width:390px){.brand-list{grid-template-columns:repeat(2,1fr)}.popular-card{height:195px}.popular-image{height:125px}.catalog-grid{gap:9px}.device-info{padding:9px}}
+</style>
+</head>
+<body>
+<header>
+  <a href="#" class="logo" onclick="goHome();return false">Phone<span>Radar</span></a>
+  <button class="home-button" onclick="goHome()" title="Inicio" aria-label="Inicio">⌂</button>
+</header>
+
+<div class="layout">
+<aside class="sidebar">
+  <div class="side-search">
+    <input id="phoneSideSearch" type="text" placeholder="Buscar celulares..." onkeydown="if(event.key==='Enter')searchFromSidebar('phone')">
+    <span class="search-icon">⌕</span>
+  </div>
+  <h2 class="side-title">Celulares</h2>
+  <div class="brand-list" id="phoneBrands"></div>
+
+  <div class="side-search" style="margin-top:30px">
+    <input id="notebookSideSearch" type="text" placeholder="Buscar notebooks..." onkeydown="if(event.key==='Enter')searchFromSidebar('notebook')">
+    <span class="search-icon">⌕</span>
+  </div>
+  <h2 class="side-title">Notebooks</h2>
+  <div class="brand-list" id="notebookBrands"></div>
+  <a class="market-link" href="https://www.mercadolibre.com.ar/" target="_blank" rel="noopener">Mercado Libre ↗</a>
+</aside>
+
+<main>
+  <section id="homeSection">
+    <div class="section-heading">
+      <div><h2>Modelos destacados</h2><p>Explorá los catálogos de Phone Radar</p></div>
+    </div>
+    <div class="popular-grid" id="popularGrid"><div class="empty-state" style="grid-column:1/-1">Cargando catálogo...</div></div>
+
+    <div class="smart-grid">
+      <button class="smart-card" onclick="openSmartSearch('phone')">
+        <span class="new-label">¡NUEVO!</span>
+        <h2>Buscá tu celular según lo que necesitás</h2>
+        <p>Combiná preferencias y compará los puntajes.</p>
+      </button>
+      <button class="smart-card" onclick="openSmartSearch('notebook')">
+        <span class="new-label">¡NUEVO!</span>
+        <h2>Buscá tu notebook según lo que necesitás</h2>
+        <p>Encontrá equipos para estudiar, trabajar y más.</p>
+      </button>
+    </div>
+    <div class="quick-grid">
+      <button class="quick-button" onclick="openInternational()">Internacional</button>
+      <button class="quick-button" onclick="showSection('comparatorSection')">Comparador</button>
+    </div>
+    <section class="content-section">
+      <h2>Recomendaciones</h2>
+      <p class="subtitle">Una selección inicial de modelos del catálogo. Los puntajes se ajustan al elegir preferencias.</p>
+      <div class="catalog-grid" id="recommendationsGrid"></div>
+    </section>
+  </section>
+
+  <section class="catalog-section" id="catalogSection">
+    <div class="section-heading">
+      <div><h2 id="catalogTitle">Buscar dispositivos</h2><p id="catalogDescription">Explorá nuestro catálogo.</p></div>
+      <button class="primary-button" onclick="goHome()">Inicio</button>
+    </div>
+
+    <div class="preferences">
+      <div class="preferences-head">
+        <h3 id="preferencesTitle">¿Qué necesitás?</h3>
+        <span>Podés combinar varias opciones</span>
+      </div>
+      <div class="preference-buttons" id="preferenceButtons"></div>
+      <p class="preference-note">El puntaje es orientativo mientras falten precios y especificaciones verificadas. Se recalcula al cambiar las preferencias.</p>
+    </div>
+
+    <div class="catalog-toolbar">
+      <input type="text" id="catalogSearch" placeholder="Buscar por modelo, marca o características..." oninput="renderCatalog()">
+      <select id="priceFilter" onchange="renderCatalog()">
+        <option value="all">Todos los precios</option>
+        <option value="300000">Hasta $300.000</option>
+        <option value="500000">Hasta $500.000</option>
+        <option value="800000">Hasta $800.000</option>
+        <option value="1200000">Hasta $1.200.000</option>
+        <option value="2000000">Hasta $2.000.000</option>
+      </select>
+      <select id="sortFilter" onchange="renderCatalog()">
+        <option value="score">Mejor puntuación</option>
+        <option value="priceAsc">Menor precio</option>
+        <option value="priceDesc">Mayor precio</option>
+        <option value="name">Nombre A-Z</option>
+      </select>
+    </div>
+    <p class="catalog-meta" id="catalogMeta"></p>
+    <div class="catalog-grid" id="catalogGrid"></div>
+  </section>
+
+  <section class="content-section" id="comparatorSection" style="display:none">
+    <h2>Duelo / Acta Técnica</h2>
+    <p class="subtitle">Compará dos celulares del catálogo. Los datos no disponibles se indican como pendientes.</p>
+    <div class="comparator-box">
+      <div class="comparator-controls">
+        <select id="compareOne"><option value="">Seleccionar primer celular</option></select>
+        <select id="compareTwo"><option value="">Seleccionar segundo celular</option></select>
+        <button class="primary-button" onclick="compareDevices()">Comparar</button>
+      </div>
+      <div class="comparison-result" id="comparisonResult"><div class="empty-state">Seleccioná dos celulares para comenzar.</div></div>
+    </div>
+  </section>
+
+  <section class="content-section" id="internationalSection" style="display:none">
+    <h2>Internacional</h2>
+    <p class="subtitle">Explorá equipos y modelos del mercado internacional.</p>
+    <div class="empty-state">La sección internacional estará disponible en una próxima etapa.</div>
+  </section>
+</main>
+</div>
+
+<footer><strong>Phone Radar</strong> · Compará antes de comprar.<br>Precios expresados en pesos argentinos (ARS).</footer>
+
+<div class="modal" id="deviceModal" onclick="closeModalOutside(event)">
+  <div class="modal-content">
+    <button class="close-modal" onclick="closeModal()" aria-label="Cerrar">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="phones.js"></script>
+<script src="notebooks.js"></script>
+<script>
+"use strict";
+
+const PHONE_PREFS = ["Gaming","Cámara","Económico","Batería","Comodidad","Materiales","Tareas básicas"];
+const NOTEBOOK_PREFS = ["Oficina","Comodidad","Batería","Pantalla","Diseño","Económico"];
+const PHONE_DEFAULT_PREFS = ["Tareas básicas","Económico","Batería"];
+    let phoneData = Array.isArray(window.phones) ? window.phones : [];
+let notebookData = Array.isArray(window.notebooks) ? window.notebooks : [];
+let currentType = "phone";
+let currentBrand = "";
+let currentSmartMode = false;
+let selectedPrefs = {phone:[...PHONE_DEFAULT_PREFS],notebook:[]};
+
+function nameOf(d){return d.name||d.nombre||d.model||d.modelo||"Modelo sin nombre"}
+function brandOf(d){return d.brand||d.marca||"Marca"}
+function priceOf(d){const n=Number(d.price??d.precio??0);return Number.isFinite(n)&&n>0?n:null}
+function imageOf(d){return d.image||d.imagen||""}
+function slug(v){return String(v||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+function money(n){return n?new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:0}).format(n):"Precio pendiente"}
+function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
+function allDevices(type){return type==="phone"?phoneData:notebookData}
+function deviceText(d){return Object.values(d).filter(v=>typeof v==="string"||typeof v==="number").join(" ").toLowerCase()}
+
+function fallbackImage(brand,type){
+  const colors={Huawei:"#b51d30",Motorola:"#1765a6",Apple:"#777",Samsung:"#164b91",Xiaomi:"#ed6900",Redmi:"#e45a23",POCO:"#111",Vivo:"#1874c5","Google Pixel":"#4285f4",Lenovo:"#df2727",HP:"#1684bd",Dell:"#1473a5",ASUS:"#183b68",Acer:"#6a9b35",MSI:"#d32c36",EXO:"#285a8c",Gigabyte:"#2676b8"};
+  const color=colors[brand]||"#155b32";
+  const label=String(brand||"DEVICE").replace(/[<>&]/g,"").slice(0,18);
+  const shape=type==="phone"?'<rect x="112" y="48" width="76" height="132" rx="13" fill="none" stroke="'+color+'" stroke-width="7"/><circle cx="150" cy="165" r="3" fill="'+color+'"/>':'<rect x="62" y="65" width="176" height="110" rx="8" fill="none" stroke="'+color+'" stroke-width="7"/><path d="M45 190h210l-15 12H60z" fill="'+color+'"/>';
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="300" height="250" viewBox="0 0 300 250"><rect width="300" height="250" rx="18" fill="#f7f8f7"/><circle cx="150" cy="112" r="82" fill="'+color+'" opacity=".07"/>'+shape+'<text x="150" y="226" font-family="Arial" font-size="17" font-weight="bold" text-anchor="middle" fill="'+color+'">'+label+'</text></svg>';
+  return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg);
+}
+function imageHTML(d,type,cls=""){
+  const fallback=fallbackImage(brandOf(d),type);
+  const src=imageOf(d)||fallback;
+  return `<img class="${cls}" src="${escapeHTML(src)}" alt="${escapeHTML(nameOf(d))}" data-fallback="${escapeHTML(fallback)}" onerror="this.onerror=null;this.src=this.dataset.fallback">`;
+}
+function brandLogo(brand){
+  const path=`img/logos/${slug(brand)}.svg`;
+  return `<img class="brand-logo" src="${path}" alt="" onerror="this.onerror=null;this.style.display='none'">`;
+}
+function buildBrands(){
+  const phoneBrands=["Huawei","Motorola","Apple","Samsung","Xiaomi","Vivo","Google Pixel","POCO","Redmi"];
+  const notebookBrands=["Lenovo","Samsung","HP","Acer","Apple","MSI","Dell","EXO","ASUS","Gigabyte"];
+  document.getElementById("phoneBrands").innerHTML=phoneBrands.map(b=>`<button onclick="filterBrand('phone','${b}')">${brandLogo(b)}${b==="Apple"?"iPhone":b}</button>`).join("");
+  document.getElementById("notebookBrands").innerHTML=notebookBrands.map(b=>`<button onclick="filterBrand('notebook','${b}')">${brandLogo(b)}${b}</button>`).join("");
+}
+
+function familyTier(d,type){
+  const t=(brandOf(d)+" "+nameOf(d)).toLowerCase();
+  if(type==="phone"){
+    if(/ultra|pro max|fold|edge 70 pro|s2[3456] ultra|iphone 1[5678] pro/.test(t))return "premium";
+    if(/pro|plus|edge|razr|pixel [89]|s2[3456]|f[6789]|x[678]/.test(t))return "upper";
+    if(/redmi a|redmi c|moto g0[456]|galaxy a0[34567]|poco c|exo/.test(t))return "entry";
+    return "mid";
+  }
+  if(/titan|raider|vector|aorus|rog|zephyrus|macbook pro|xps|spectre/.test(t))return "premium";
+  if(/thinkpad|thinkbook|yoga|zenbook|macbook air|swift|gram|envy|elitebook|prestige/.test(t))return "upper";
+  if(/ideapad 1|v15|v14|aspire 3|inspiron 3000|hp 14|hp 15|exo|chromebook/.test(t))return "entry";
+  return "mid";
+}
+function preferenceScore(d,type,pref){
+  const t=(brandOf(d)+" "+nameOf(d)+" "+deviceText(d)).toLowerCase();
+  const tier=familyTier(d,type);
+  if(type==="phone"){
+    switch(pref){
+      case "Gaming": return /f[6789]|x[678]|ultra|pro|s2[3456]|iphone 1[5678] pro|edge pro|razr/.test(t)?90:tier==="upper"?78:tier==="premium"?88:55;
+      case "Cámara": return /ultra|pro max|pro|pixel|iphone 1[5678]|s2[3456]|pura|mate/.test(t)?90:tier==="upper"?76:55;
+      case "Económico": return tier==="entry"?88:tier==="mid"?72:tier==="upper"?43:25;
+      case "Batería": return /power|m[6789]|plus|max|c[6789]|15|16|17/.test(t)?82:tier==="entry"?72:65;
+      case "Comodidad": return /mini|lite|air|neo|se|fe/.test(t)?82:/ultra|fold|pro max/.test(t)?54:72;
+      case "Materiales": return /ultra|pro max|pro|iphone|pixel|s2[3456]|pura|mate|razr/.test(t)?90:tier==="upper"?78:55;
+      case "Tareas básicas": return tier==="entry"?90:tier==="mid"?85:tier==="upper"?68:48;
+    }
+  }else{
+    switch(pref){
+      case "Oficina": return /thinkpad|thinkbook|latitude|elitebook|probook|macbook|ideapad|vivobook|inspiron|pavilion|aspire|expertbook|exo/.test(t)?88:tier==="premium"?65:75;
+      case "Comodidad": return /air|slim|thin|swift|gram|zenbook|yoga|xps|macbook/.test(t)?90:/gaming|titan|raider|18/.test(t)?48:70;
+      case "Batería": return /macbook|air|gram|swift|zenbook|snapdragon|ultra/.test(t)?88:/gaming|raider|titan|aorus|rog/.test(t)?45:65;
+      case "Pantalla": return /oled|mini-led|retina|2\.8k|3k|4k|uhd|proart|creator|spectre|xps/.test(t)?92:/gaming|165|240/.test(t)?80:65;
+      case "Diseño": return /macbook|xps|spectre|zenbook|yoga|gram|swift|aero|stealth/.test(t)?92:tier==="premium"?82:65;
+      case "Económico": return tier==="entry"?88:tier==="mid"?72:tier==="upper"?43:25;
+    }
+  }
+  return 60;
+}
+function scoreDevice(d,type,prefs){
+  if(!prefs.length){
+    const tier=familyTier(d,type);
+    return tier==="entry"?72:tier==="mid"?70:tier==="upper"?68:62;
+  }
+  const values=prefs.map(p=>preferenceScore(d,type,p));
+  let score=values.reduce((a,b)=>a+b,0)/values.length;
+  if(prefs.includes("Económico") && familyTier(d,type)==="premium")score-=12;
+  if(type==="phone" && prefs.includes("Tareas básicas") && familyTier(d,type)==="premium")score-=10;
+  return Math.max(0,Math.min(100,Math.round(score)));
+}
+function renderPreferenceButtons(){
+  const prefs=currentType==="phone"?PHONE_PREFS:NOTEBOOK_PREFS;
+  const selected=selectedPrefs[currentType];
+  document.getElementById("preferencesTitle").textContent=currentType==="phone"?"¿Para qué necesitás tu celular?":"¿Para qué necesitás tu notebook?";
+  document.getElementById("preferenceButtons").innerHTML=prefs.map(p=>`<button class="preference-btn ${selected.includes(p)?"selected":""}" aria-pressed="${selected.includes(p)}" onclick="togglePreference('${p.replace(/'/g,"\\'")}')">${p}</button>`).join("");
+}
+function togglePreference(pref){
+  const arr=selectedPrefs[currentType];
+  selectedPrefs[currentType]=arr.includes(pref)?arr.filter(x=>x!==pref):[...arr,pref];
+  renderPreferenceButtons();
+  renderCatalog();
+}
+function openSmartSearch(type){
+  currentType=type;currentBrand="";currentSmartMode=true;
+  hideSections();document.getElementById("catalogSection").classList.add("visible");
+  document.getElementById("catalogTitle").textContent=type==="phone"?"Encontrá tu celular ideal":"Encontrá tu notebook ideal";
+  document.getElementById("catalogDescription").textContent="Elegí una o varias preferencias. Los resultados se ordenan por puntaje.";
+  document.getElementById("catalogSearch").value="";
+  document.getElementById("priceFilter").value="all";
+  document.getElementById("sortFilter").value="score";
+  renderPreferenceButtons();renderCatalog();window.scrollTo({top:0,behavior:"smooth"});
+}
+function openCatalog(type){
+  currentType=type;currentBrand="";currentSmartMode=false;
+  hideSections();document.getElementById("catalogSection").classList.add("visible");
+  document.getElementById("catalogTitle").textContent=type==="phone"?"Catálogo de celulares":"Catálogo de notebooks";
+  document.getElementById("catalogDescription").textContent="Explorá todos los modelos disponibles.";
+  document.getElementById("catalogSearch").value="";
+  renderPreferenceButtons();renderCatalog();window.scrollTo({top:0,behavior:"smooth"});
+}
+function filterBrand(type,brand){
+  currentType=type;currentBrand=brand;currentSmartMode=false;
+  openCatalog(type);currentBrand=brand;
+  document.getElementById("catalogTitle").textContent=brand+" · "+(type==="phone"?"Celulares":"Notebooks");
+  renderCatalog();
+}
+function searchFromSidebar(type){
+  const value=document.getElementById(type==="phone"?"phoneSideSearch":"notebookSideSearch").value;
+  openCatalog(type);document.getElementById("catalogSearch").value=value;renderCatalog();
+}
+function hideSections(){
+  document.getElementById("homeSection").style.display="none";
+  document.getElementById("catalogSection").classList.remove("visible");
+  document.getElementById("comparatorSection").style.display="none";
+  document.getElementById("internationalSection").style.display="none";
+}
+function goHome(){
+  hideSections();document.getElementById("homeSection").style.display="block";
+  currentBrand="";currentSmartMode=false;window.scrollTo({top:0,behavior:"smooth"});
+}
+function showSection(id){
+  hideSections();document.getElementById(id).style.display="block";
+  if(id==="comparatorSection")populateComparator();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function openInternational(){showSection("internationalSection")}
+
+function createDeviceCard(d,type){
+  const list=allDevices(type),index=list.indexOf(d),score=scoreDevice(d,type,selectedPrefs[type]);
+  const price=priceOf(d);
+  return `<article class="device-card" onclick="openDevice('${type}',${index})">
+    <div class="device-image">${imageHTML(d,type)}</div>
+    <div class="device-info"><h3>${escapeHTML(nameOf(d))}</h3><p>${escapeHTML(brandOf(d))}</p>
+    <div class="device-price">${money(price)}</div><span class="device-score">${score}/100 · estimado</span></div></article>`;
+}
+function renderCatalog(){
+  const grid=document.getElementById("catalogGrid");
+  const query=document.getElementById("catalogSearch").value.trim().toLowerCase();
+  const maxPrice=document.getElementById("priceFilter").value;
+  const sort=document.getElementById("sortFilter").value;
+  const prefs=selectedPrefs[currentType];
+  let devices=allDevices(currentType).map((d,index)=>({...d,_originalIndex:index,_score:scoreDevice(d,currentType,prefs)}));
+  if(currentBrand)devices=devices.filter(d=>brandOf(d).toLowerCase()===currentBrand.toLowerCase());
+  if(query)devices=devices.filter(d=>deviceText(d).includes(query));
+  if(maxPrice!=="all")devices=devices.filter(d=>priceOf(d)!==null&&priceOf(d)<=Number(maxPrice));
+  if(sort==="priceAsc")devices.sort((a,b)=>(priceOf(a)??Infinity)-(priceOf(b)??Infinity));
+  else if(sort==="priceDesc")devices.sort((a,b)=>(priceOf(b)??-1)-(priceOf(a)??-1));
+  else if(sort==="name")devices.sort((a,b)=>nameOf(a).localeCompare(nameOf(b)));
+  else devices.sort((a,b)=>b._score-a._score);
+  if(currentSmartMode)devices=devices.slice(0,50);
+  document.getElementById("catalogMeta").textContent=`${devices.length} modelos · ${prefs.length?prefs.join(" + "):"sin preferencias"} · Top 50 ${currentSmartMode?"activado":"no aplicado"}`;
+  if(!devices.length){grid.innerHTML='<div class="empty-state" style="grid-column:1/-1">No encontramos equipos con esos filtros.</div>';return;}
+  grid.innerHTML=devices.map(d=>{
+    const original=allDevices(currentType)[d._originalIndex];
+    return createDeviceCard(original,currentType);
+  }).join("");
+}
+function renderHome(){
+  const featured=phoneData.slice(0,5);
+  document.getElementById("popularGrid").innerHTML=featured.length?featured.map((d,i)=>`<article class="popular-card" onclick="openDevice('phone',${i})"><div class="popular-image">${imageHTML(d,"phone")}</div><div class="popular-info"><h3>${escapeHTML(brandOf(d)+" "+nameOf(d))}</h3><p>Precio pendiente</p></div></article>`).join(""):'<div class="empty-state" style="grid-column:1/-1">No hay celulares cargados.</div>';
+  const rec=phoneData.slice(0,4);
+  document.getElementById("recommendationsGrid").innerHTML=rec.map(d=>createDeviceCard(d,"phone")).join("");
+}
+function openDevice(type,index){
+  const device=allDevices(type)[index];if(!device)return;
+  const fields=type==="phone"
+    ? [["Año",device.year],["Procesador",device.processor],["RAM",device.ram],["Almacenamiento",device.storage],["Batería",device.batteryMah?device.batteryMah+" mAh":""],["Cámaras",device.camera]]
+    : [["Procesador",device.processor],["RAM",device.ram],["Almacenamiento",device.storage],["Tipo de almacenamiento",device.storageType],["Batería",device.batteryHours?device.batteryHours+" horas":""],["Panel",device.panel],["Peso",device.weightKg?device.weightKg+" kg":""]];
+  const specs=fields.filter(([,v])=>v!==null&&v!==undefined&&v!=="").map(([k,v])=>`<p><strong>${escapeHTML(k)}:</strong> ${escapeHTML(v)}</p>`).join("");
+  const score=scoreDevice(device,type,selectedPrefs[type]);
+  document.getElementById("modalBody").innerHTML=`<div class="modal-device"><div>${imageHTML(device,type)}</div><div><h2>${escapeHTML(nameOf(device))}</h2><p>${escapeHTML(brandOf(device))}</p><div class="modal-price">${money(priceOf(device))}</div><p><strong>Puntaje estimado:</strong> ${score}/100</p>${specs||"<p>Las especificaciones verificadas todavía no fueron cargadas.</p>"}<p style="font-size:14px;color:#777">Preferencias aplicadas: ${escapeHTML(selectedPrefs[type].join(", ")||"ninguna")}</p></div></div><div class="market-publications"><h3>Publicaciones de Mercado Libre</h3><div class="empty-state">Las publicaciones reales y sus precios se mostrarán cuando conectemos la API de Mercado Libre.</div></div>`;
+  document.getElementById("deviceModal").classList.add("open");
+}
+function closeModal(){document.getElementById("deviceModal").classList.remove("open")}
+function closeModalOutside(event){if(event.target.id==="deviceModal")closeModal()}
+
+function populateComparator(){
+  const options=phoneData.map((d,i)=>`<option value="${i}">${escapeHTML(brandOf(d)+" "+nameOf(d))}</option>`).join("");
+  document.getElementById("compareOne").innerHTML='<option value="">Seleccionar primer celular</option>'+options;
+  document.getElementById("compareTwo").innerHTML='<option value="">Seleccionar segundo celular</option>'+options;
+}
+function compareDevices(){
+  const ai=document.getElementById("compareOne").value,bi=document.getElementById("compareTwo").value;
+  const out=document.getElementById("comparisonResult");
+  if(ai===""||bi===""){out.innerHTML='<div class="empty-state">Seleccioná dos celulares.</div>';return}
+  if(ai===bi){out.innerHTML='<div class="empty-state">Elegí dos modelos diferentes.</div>';return}
+  const a=phoneData[Number(ai)],b=phoneData[Number(bi)];
+  const rows=[["Precio",money(priceOf(a)),money(priceOf(b))],["RAM",a.ram||"Pendiente",b.ram||"Pendiente"],["Almacenamiento",a.storage||"Pendiente",b.storage||"Pendiente"],["Batería",a.batteryMah?a.batteryMah+" mAh":"Pendiente",b.batteryMah?b.batteryMah+" mAh":"Pendiente"]];
+  const sa=scoreDevice(a,"phone",selectedPrefs.phone),sb=scoreDevice(b,"phone",selectedPrefs.phone);
+  const winner=sa===sb?"Empate según el puntaje estimado.":`Ventaja estimada: ${escapeHTML(sa>sb?nameOf(a):nameOf(b))}.`;
+  out.innerHTML=`<table class="comparison-table"><thead><tr><th>Característica</th><th>${escapeHTML(nameOf(a))}</th><th>${escapeHTML(nameOf(b))}</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${escapeHTML(r[1])}</td><td>${escapeHTML(r[2])}</td></tr>`).join("")}<tr><td>Puntaje actual</td><td>${sa}/100</td><td>${sb}/100</td></tr></tbody></table><div class="comparison-verdict">${winner}<br><small>El puntaje depende de las preferencias seleccionadas y es orientativo hasta completar especificaciones.</small></div>`;
+}
+
+function init(){
+  buildBrands();
+  renderHome();
+  populateComparator();
+}
+document.addEventListener("DOMContentLoaded",init);
+</script>
+</body>
+</html>
