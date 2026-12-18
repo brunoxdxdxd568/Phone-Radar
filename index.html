@@ -15,509 +15,105 @@
       --radius: 16px;
       --shadow: 0 6px 20px rgba(17, 24, 39, 0.06);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.4;
-    }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.4; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.97); }
-      to { opacity: 1; transform: scale(1); }
-    }
+    header { background: var(--surface); border-bottom: 1.5px solid var(--ink); position: sticky; top: 0; z-index: 40; }
+    .header-inner { max-width: 1260px; margin: 0 auto; padding: 10px 18px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; }
+    .brand-title { grid-column: 2; font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; cursor: pointer; display: flex; align-items: center; gap: 6px; user-select: none; }
+    .radar-italic { font-family: Georgia, serif; font-style: italic; font-weight: 700; }
+    .home-btn { grid-column: 3; justify-self: end; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 6px 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; font-size: 0.85rem; font-weight: 600; }
+    .home-btn:hover { border-color: var(--ink); }
 
-    /* Header fiel al boceto */
-    header {
-      background: var(--surface);
-      border-bottom: 1.5px solid var(--ink);
-      position: sticky;
-      top: 0;
-      z-index: 40;
-    }
-    .header-inner {
-      max-width: 1260px;
-      margin: 0 auto;
-      padding: 10px 18px;
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 12px;
-    }
-    .brand-title {
-      grid-column: 2;
-      font-size: 1.65rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      user-select: none;
-    }
-    .brand-title span.radar-italic {
-      font-family: Georgia, serif;
-      font-style: italic;
-      font-weight: 700;
-    }
-    .home-btn {
-      grid-column: 3;
-      justify-self: end;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      border-radius: 10px;
-      padding: 6px 10px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      transition: transform 0.18s, border-color 0.18s;
-    }
-    .home-btn:hover { transform: translateY(-1px); border-color: var(--ink); }
+    .shell { max-width: 1260px; margin: 0 auto; padding: 18px; display: grid; grid-template-columns: 270px 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 920px) { .shell { grid-template-columns: 1fr; } }
 
-    /* Layout principal del boceto */
-    .shell {
-      max-width: 1260px;
-      margin: 0 auto;
-      padding: 18px;
-      display: grid;
-      grid-template-columns: 270px 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-    @media (max-width: 920px) {
-      .shell { grid-template-columns: 1fr; }
-    }
-
-    /* Columna Izquierda */
-    .sidebar {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 14px;
-      box-shadow: var(--shadow);
-      animation: fadeUp 0.35s ease both;
-      position: sticky;
-      top: 72px;
-    }
-    .search-box {
-      position: relative;
-      margin-bottom: 14px;
-    }
-    .search-box input {
-      width: 100%;
-      padding: 9px 34px 9px 12px;
-      border-radius: 999px;
-      border: 1.5px solid var(--ink);
-      font-size: 0.9rem;
-      outline: none;
-      background: #fff;
-    }
-    .search-box svg {
-      position: absolute;
-      right: 11px;
-      top: 50%;
-      transform: translateY(-50%);
-      pointer-events: none;
-      color: var(--muted);
-    }
-
-    .side-title {
-      font-size: 0.95rem;
-      font-weight: 800;
-      margin: 12px 0 8px;
-      padding-bottom: 4px;
-      border-bottom: 1px solid var(--line-soft);
-    }
-    .brand-list-1col {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .brand-list-2col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-    }
-    .brand-btn {
-      border: 1px solid var(--line-soft);
-      background: #fff;
-      border-radius: 10px;
-      padding: 6px 8px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      cursor: pointer;
-      transition: all 0.16s ease;
-      text-align: left;
-    }
-    .brand-btn:hover { border-color: var(--ink); transform: translateX(2px); }
+    .sidebar { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); position: sticky; top: 72px; }
+    .search-box { position: relative; margin-bottom: 14px; }
+    .search-box input { width: 100%; padding: 9px 34px 9px 12px; border-radius: 999px; border: 1.5px solid var(--ink); font-size: 0.9rem; outline: none; background: #fff; }
+    .search-box svg { position: absolute; right: 11px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--muted); }
+    .side-title { font-size: 0.95rem; font-weight: 800; margin: 12px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--line-soft); }
+    .brand-list-1col { display: flex; flex-direction: column; gap: 6px; }
+    .brand-list-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .brand-btn { border: 1px solid var(--line-soft); background: #fff; border-radius: 10px; padding: 6px 8px; font-size: 0.84rem; font-weight: 600; display: flex; align-items: center; gap: 7px; cursor: pointer; text-align: left; }
+    .brand-btn:hover { border-color: var(--ink); }
     .brand-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .brand-logo-img { width: 16px; height: 16px; object-fit: contain; border-radius: 3px; background: #fff; flex-shrink: 0; }
 
-    .ml-side-btn {
-      margin-top: 14px;
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 12px;
-      border: 1.5px solid var(--ink);
-      background: #fff;
-      color: var(--ink);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.9rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: transform 0.18s, background 0.18s, color 0.18s;
-    }
-    .ml-side-btn:hover { background: var(--ink); color: #fff; transform: translateY(-1px); }
+    .ml-side-btn { margin-top: 14px; width: 100%; padding: 9px 12px; border-radius: 12px; border: 1.5px solid var(--ink); background: #fff; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .ml-side-btn:hover { background: var(--ink); color: #fff; }
 
-    /* Columna Derecha */
-    .main-col {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    /* 5 Tarjetas de arriba ("desde") */
-    .top5-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
-      animation: fadeUp 0.4s ease both;
-    }
-    @media (max-width: 1100px) {
-      .top5-grid { grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); }
-    }
-    .top-card {
-      background: #fff;
-      border: 1.5px solid var(--ink);
-      border-radius: 22px;
-      overflow: hidden;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .top-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
-    .top-card .img-wrap {
-      background: #fff;
-      height: 125px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px;
-      border-bottom: 1px solid var(--line-soft);
-    }
-    .top-card .img-wrap img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
-    .top-card .meta {
-      padding: 8px 10px 10px;
-      text-align: center;
-    }
+    .main-col { display: flex; flex-direction: column; gap: 18px; }
+    .top5-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    @media (max-width: 1100px) { .top5-grid { grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); } }
+    .top-card { background: #fff; border: 1.5px solid var(--ink); border-radius: 22px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; transition: transform 0.2s; }
+    .top-card:hover { transform: translateY(-3px); }
+    .top-card .img-wrap { background: #fff; height: 125px; display: flex; align-items: center; justify-content: center; padding: 8px; border-bottom: 1px solid var(--line-soft); }
+    .top-card .img-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .top-card .meta { padding: 8px 10px 10px; text-align: center; }
     .top-card .t-name { font-size: 0.8rem; font-weight: 700; }
     .top-card .t-price { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
 
-    /* Bloques del boceto */
-    .sketch-row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-    @media (max-width: 720px) {
-      .sketch-row-2 { grid-template-columns: 1fr; }
-    }
-    .big-cta {
-      background: #fff;
-      border: 1.5px solid var(--ink);
-      border-radius: 20px;
-      padding: 20px;
-      cursor: pointer;
-      text-align: left;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      animation: fadeUp 0.45s ease both;
-    }
-    .big-cta:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
-    .big-cta .tag { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+    .sketch-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 720px) { .sketch-row-2 { grid-template-columns: 1fr; } }
+    .big-cta { background: #fff; border: 1.5px solid var(--ink); border-radius: 20px; padding: 20px; cursor: pointer; text-align: left; transition: transform 0.2s; }
+    .big-cta:hover { transform: translateY(-2px); }
+    .big-cta .tag { font-size: 0.78rem; font-weight: 800; text-transform: uppercase; }
     .big-cta h3 { font-size: 1.15rem; margin-top: 4px; }
+    .mini-cta-stack { display: flex; flex-direction: column; gap: 10px; }
+    .pill-cta { background: #fff; border: 1.5px solid var(--ink); border-radius: 999px; padding: 13px 20px; font-size: 1rem; font-weight: 700; cursor: pointer; text-align: center; }
+    .pill-cta:hover { background: var(--ink); color: #fff; }
 
-    .mini-cta-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .pill-cta {
-      background: #fff;
-      border: 1.5px solid var(--ink);
-      border-radius: 999px;
-      padding: 13px 20px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-      transition: transform 0.18s, background 0.18s, color 0.18s;
-    }
-    .pill-cta:hover { background: var(--ink); color: #fff; transform: translateY(-1px); }
-
-    /* Paneles dinámicos */
-    .panel {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-      animation: fadeUp 0.35s ease both;
-    }
-    .panel-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .tabs {
-      display: inline-flex;
-      background: var(--bg);
-      padding: 4px;
-      border-radius: 10px;
-      gap: 4px;
-    }
-    .tab-btn {
-      border: none;
-      background: transparent;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.85rem;
-      cursor: pointer;
-      color: var(--muted);
-    }
+    .panel { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); animation: fadeUp 0.3s ease both; }
+    .panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .tabs { display: inline-flex; background: var(--bg); padding: 4px; border-radius: 10px; gap: 4px; }
+    .tab-btn { border: none; background: transparent; padding: 6px 12px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; color: var(--muted); }
     .tab-btn.active { background: #fff; color: var(--ink); box-shadow: 0 2px 6px rgba(0,0,0,0.07); }
-
     .criteria-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
-    .crit-btn {
-      border: 1px solid var(--line);
-      background: var(--bg);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.83rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .crit-btn { border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 6px 12px; font-size: 0.83rem; font-weight: 600; cursor: pointer; }
     .crit-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
-
-    .filter-toggle {
-      border: 1px solid var(--line);
-      background: #fff;
-      border-radius: 8px;
-      padding: 6px 11px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .filter-drawer {
-      display: none;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 12px;
-      background: var(--bg);
-      border-radius: 10px;
-      margin-bottom: 12px;
-    }
+    .filter-toggle { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 6px 11px; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+    .filter-drawer { display: none; flex-wrap: wrap; gap: 10px; padding: 12px; background: var(--bg); border-radius: 10px; margin-bottom: 12px; }
     .filter-drawer.open { display: flex; }
-    .filter-drawer input, .filter-drawer select {
-      padding: 7px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      background: #fff;
-      font-size: 0.84rem;
-    }
+    .filter-drawer input, .filter-drawer select { padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line); background: #fff; font-size: 0.84rem; }
 
-    /* Tarjetas de catálogo */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
-      gap: 12px;
-    }
-    .item-card {
-      background: #fff;
-      border: 1px solid var(--line-soft);
-      border-radius: 14px;
-      overflow: hidden;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-    }
-    .item-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--ink); }
-    .item-card .img-wrap {
-      background: #fff;
-      height: 150px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px;
-      border-bottom: 1px solid var(--line-soft);
-    }
-    .item-card .img-wrap img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
-    .item-card .body {
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 12px; }
+    .item-card { background: #fff; border: 1px solid var(--line-soft); border-radius: 14px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; transition: transform 0.2s, border-color 0.2s; }
+    .item-card:hover { transform: translateY(-2px); border-color: var(--ink); }
+    .item-card .img-wrap { background: #fff; height: 150px; display: flex; align-items: center; justify-content: center; padding: 10px; border-bottom: 1px solid var(--line-soft); }
+    .item-card .img-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .item-card .body { padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
     .item-card .title { font-weight: 700; font-size: 0.9rem; }
     .item-card .price { font-weight: 800; font-size: 0.95rem; }
     .mini-specs { font-size: 0.76rem; color: var(--muted); }
     .score-pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
-    .score-pill {
-      font-size: 0.72rem;
-      font-weight: 700;
-      border: 1px solid var(--line);
-      background: var(--bg);
-      padding: 2px 6px;
-      border-radius: 6px;
-    }
+    .score-pill { font-size: 0.72rem; font-weight: 700; border: 1px solid var(--line); background: var(--bg); padding: 2px 6px; border-radius: 6px; }
 
-    /* Paginación */
-    .pager {
-      margin-top: 14px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-    }
-    .pager button {
-      border: 1px solid var(--line);
-      background: #fff;
-      border-radius: 8px;
-      padding: 6px 12px;
-      cursor: pointer;
-      font-weight: 600;
-    }
+    .pager { margin-top: 14px; display: flex; justify-content: center; align-items: center; gap: 10px; }
+    .pager button { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-weight: 600; }
     .pager button:disabled { opacity: 0.4; cursor: not-allowed; }
 
-    /* Comparador monocromático */
     .cmp-selects { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
-    .cmp-selects select {
-      flex: 1;
-      min-width: 220px;
-      padding: 9px 10px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: #fff;
-      font-size: 0.88rem;
-    }
+    .cmp-selects select { flex: 1; min-width: 220px; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--line); background: #fff; font-size: 0.88rem; }
     .duel-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-    .duel-table th, .duel-table td {
-      padding: 9px 10px;
-      border-bottom: 1px solid var(--line-soft);
-      text-align: left;
-    }
+    .duel-table th, .duel-table td { padding: 9px 10px; border-bottom: 1px solid var(--line-soft); text-align: left; }
     .duel-table th { background: var(--bg); font-weight: 700; }
-    .duel-summary {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border: 1.5px solid var(--ink);
-      border-radius: 12px;
-      background: var(--bg);
-      font-size: 0.88rem;
-    }
+    .duel-summary { margin-top: 12px; padding: 12px 14px; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--bg); font-size: 0.88rem; }
 
-    /* Modal de producto */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(17, 24, 39, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(17, 24, 39, 0.55); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
     .modal-backdrop.open { display: flex; }
-    .modal {
-      background: #fff;
-      width: 100%;
-      max-width: 720px;
-      max-height: 90vh;
-      overflow-y: auto;
-      border-radius: 18px;
-      padding: 20px;
-      position: relative;
-      animation: popIn 0.2s ease both;
-    }
-    .modal-close {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      border: 1px solid var(--line);
-      background: #fff;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-weight: 700;
-    }
+    .modal { background: #fff; width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto; border-radius: 18px; padding: 20px; position: relative; animation: popIn 0.2s ease both; }
+    .modal-close { position: absolute; top: 12px; right: 12px; border: 1px solid var(--line); background: #fff; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-weight: 700; }
     .modal-head { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 14px; align-items: center; }
-    .modal-head .img-wrap {
-      width: 160px;
-      height: 150px;
-      border: 1px solid var(--line-soft);
-      border-radius: 12px;
-      background: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px;
-    }
+    .modal-head .img-wrap { width: 160px; height: 150px; border: 1px solid var(--line-soft); border-radius: 12px; background: #fff; display: flex; align-items: center; justify-content: center; padding: 10px; }
     .modal-head .img-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
-    .compact-specs {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-      gap: 7px;
-      font-size: 0.8rem;
-      color: var(--muted);
-      background: var(--bg);
-      padding: 12px;
-      border-radius: 12px;
-      margin-bottom: 14px;
-    }
+    .compact-specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 7px; font-size: 0.8rem; color: var(--muted); background: var(--bg); padding: 12px; border-radius: 12px; margin-bottom: 14px; }
     .compact-specs b { color: var(--ink); }
     .ml-list { display: flex; flex-direction: column; gap: 8px; }
-    .ml-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      border: 1px solid var(--line-soft);
-      border-radius: 12px;
-      padding: 10px 12px;
-      text-decoration: none;
-      color: var(--ink);
-      transition: border-color 0.18s, transform 0.18s;
-    }
-    .ml-row:hover { border-color: var(--ink); transform: translateX(3px); }
+    .ml-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; border: 1px solid var(--line-soft); border-radius: 12px; padding: 10px 12px; text-decoration: none; color: var(--ink); }
+    .ml-row:hover { border-color: var(--ink); }
     .ml-price { font-weight: 800; font-size: 0.96rem; }
     .ml-meta { font-size: 0.78rem; color: var(--muted); }
     .hidden { display: none !important; }
@@ -527,51 +123,29 @@
   <header>
     <div class="header-inner">
       <div></div>
-      <div class="brand-title" onclick="goHome()">
-        Phone <span class="radar-italic">Radar</span>
-      </div>
-      <button class="home-btn" onclick="goHome()">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M3 10.5L12 3l9 7.5"></path>
-          <path d="M5 9.5V20h14V9.5"></path>
-        </svg>
-        Inicio
-      </button>
+      <div class="brand-title" onclick="goHome()">Phone <span class="radar-italic">Radar</span></div>
+      <button class="home-btn" onclick="goHome()">Inicio</button>
     </div>
   </header>
 
   <div class="shell">
-    <!-- Columna Izquierda del boceto -->
     <aside class="sidebar">
       <div class="search-box">
         <input id="globalSearch" type="search" placeholder="Buscar celulares y notebooks" />
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
       </div>
-
       <div class="side-title">Celulares</div>
       <div id="phoneBrands" class="brand-list-1col"></div>
-
       <div class="side-title">Notebooks</div>
       <div id="nbBrands" class="brand-list-2col"></div>
-
-      <a class="ml-side-btn" href="https://www.mercadolibre.com.ar/" target="_blank" rel="noopener">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="12" cy="12" r="10"></circle>
-          <path d="M8 12h8M12 8v8"></path>
-        </svg>
-        Mercado Libre
-      </a>
+      <a class="ml-side-btn" href="https://www.mercadolibre.com.ar/" target="_blank" rel="noopener">Mercado Libre</a>
     </aside>
 
-    <!-- Columna Derecha del boceto -->
     <main class="main-col">
-      <!-- Top 5 más comprados -->
       <section class="top5-grid" id="top5Grid"></section>
 
-      <!-- Bloques del boceto -->
       <section class="sketch-row-2">
         <button class="big-cta" onclick="openFinder('phone')">
           <div class="tag">¡NUEVO!</div>
@@ -593,8 +167,8 @@
         </button>
       </section>
 
-      <!-- Panel activo (Catálogo / Buscador) -->
-      <section id="catalogPanel" class="panel">
+      <!-- Catálogo oculto al inicio hasta tocar marca / buscador / categorías -->
+      <section id="catalogPanel" class="panel hidden">
         <div class="panel-head">
           <h2 id="catalogTitle" style="font-size:1.1rem">Catálogo</h2>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
@@ -622,7 +196,7 @@
         <div id="pager" class="pager"></div>
       </section>
 
-      <!-- Panel Comparador -->
+      <!-- Comparador oculto al inicio hasta tocar el botón -->
       <section id="comparePanel" class="panel hidden">
         <div class="panel-head">
           <h2 style="font-size:1.1rem">Comparador — Duelo / Acta Técnica</h2>
@@ -630,6 +204,9 @@
             <button class="tab-btn active" data-cmp="phone" onclick="switchCompareType('phone')">Celulares</button>
             <button class="tab-btn" data-cmp="notebook" onclick="switchCompareType('notebook')">Notebooks</button>
           </div>
+        </div>
+        <div class="criteria-row">
+          <button class="crit-btn active" id="cmpCheapBtn" onclick="toggleCompareCheap()">Barato</button>
         </div>
         <div class="cmp-selects">
           <select id="cmpA" onchange="drawCompare()"></select>
@@ -640,7 +217,6 @@
     </main>
   </div>
 
-  <!-- Modal -->
   <div id="modalBackdrop" class="modal-backdrop" onclick="if(event.target===this)closeModal()">
     <div class="modal">
       <button class="modal-close" onclick="closeModal()">✕</button>
@@ -648,73 +224,27 @@
     </div>
   </div>
 
-  <!-- Bases de datos separadas -->
-  <script src="notebooks.js"></script>
-  <script src="phones.js"></script>
-
+  <script src="notebooks.js?v=3"></script>
+  <script src="phones.js?v=3"></script>
   <script>
-    const fmtARS = (n) =>
-      new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(n);
-
+    const fmtARS = (n) => new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(n);
     const PHONE_CRITERIA = [
       { key: "camara", label: "Cámara" },
       { key: "bateria", label: "Batería" },
       { key: "gaming", label: "Gaming" },
       { key: "basicas", label: "Tareas básicas" },
       { key: "comodidad", label: "Comodidad" },
-      { key: "pantalla", label: "Pantalla" }
+      { key: "pantalla", label: "Pantalla" },
+      { key: "barato", label: "Barato" }
     ];
-
     const NB_CRITERIA = [
       { key: "oficina", label: "Oficina" },
       { key: "gaming", label: "Gaming" },
       { key: "bateria", label: "Batería" },
       { key: "comodidad", label: "Comodidad" },
-      { key: "diseno", label: "Diseño" }
+      { key: "diseno", label: "Diseño" },
+      { key: "barato", label: "Barato" }
     ];
-
-    const BRAND_LOGOS = {
-      Huawei: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4l4 8H8l4-8z"/><path d="M4 16l6-2-4 5-2-3z"/><path d="M20 16l-6-2 4 5 2-3z"/></svg>',
-      Motorola: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M7 16l3-8 2 5 2-5 3 8"/></svg>',
-      Apple: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 7c3 0 5 2 5 5s-2 7-5 7-5-4-5-7 2-5 5-5z"/><path d="M12 7V3"/></svg>',
-      Samsung: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="12" rx="10" ry="6"/></svg>',
-      Xiaomi: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 16V9h4v7M16 9v7"/></svg>',
-      Redmi: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 16V8h4a2 2 0 010 4H9m4 0l3 4"/></svg>',
-      POCO: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M10 15V9h3a2 2 0 010 4h-3"/></svg>',
-      Vivo: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8l6 9 6-9"/></svg>',
-      "Google Pixel": '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 12h6"/></svg>',
-      default: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg>'
-    };
-
-    // Fallback SVG limpio sobre fondo blanco (nunca cruza fotos de otra marca)
-    function placeholderDataUri(item) {
-      const label = (item.name || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").slice(0, 26);
-      const isPhone = item.type === "phone";
-      const svg = isPhone
-        ? `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="200" viewBox="0 0 240 200">
-            <rect width="240" height="200" fill="#ffffff"/>
-            <rect x="64" y="22" width="56" height="122" rx="10" fill="#f3f4f6" stroke="#111827" stroke-width="2.5"/>
-            <circle cx="78" cy="40" r="4" fill="#111827"/><circle cx="78" cy="52" r="4" fill="#111827"/>
-            <rect x="112" y="22" width="62" height="122" rx="10" fill="#ffffff" stroke="#111827" stroke-width="2.5"/>
-            <rect x="118" y="30" width="50" height="106" rx="5" fill="#e5e7eb"/>
-            <text x="120" y="170" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#111827">${item.brand}</text>
-            <text x="120" y="186" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#4b5563">${label}</text>
-          </svg>`
-        : `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="200" viewBox="0 0 240 200">
-            <rect width="240" height="200" fill="#ffffff"/>
-            <rect x="42" y="36" width="156" height="96" rx="8" fill="#ffffff" stroke="#111827" stroke-width="2.5"/>
-            <rect x="50" y="44" width="140" height="80" rx="4" fill="#e5e7eb"/>
-            <path d="M22 132h196l-10 14H32l-10-14z" fill="#f3f4f6" stroke="#111827" stroke-width="2"/>
-            <text x="120" y="170" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#111827">${item.brand}</text>
-            <text x="120" y="186" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#4b5563">${label}</text>
-          </svg>`;
-      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-    }
-
-    function itemImgTag(item) {
-      const fb = placeholderDataUri(item);
-      return `<img src="${item.image}" alt="${item.name}" loading="lazy" onerror="this.onerror=null;this.src='${fb}'" />`;
-    }
 
     const PHONES = window.PHONES || [];
     const NOTEBOOKS = window.NOTEBOOKS || [];
@@ -722,67 +252,68 @@
 
     const state = {
       type: "phone",
-      mode: "normal", // normal | international | refurbished
+      mode: "normal",
       brand: "",
       search: "",
       criteria: ["camara", "bateria"],
       cmpType: "phone",
+      cmpCheap: true,
       page: 1
     };
 
+    function fallbackImg(item) {
+      const label = (item.name || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").slice(0, 26);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="220" height="170" viewBox="0 0 220 170"><rect width="220" height="170" fill="#ffffff"/><text x="110" y="78" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#111827">${item.brand}</text><text x="110" y="102" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#4b5563">${label}</text></svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    function itemImg(item) {
+      return `<img src="${item.image}" alt="${item.name}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackImg(item)}'" />`;
+    }
+
     function renderTop5() {
       const top5 = PHONES.filter((p) => p.trending).slice(0, 5);
-      document.getElementById("top5Grid").innerHTML = top5
-        .map(
-          (p) => `
+      document.getElementById("top5Grid").innerHTML = top5.map((p) => `
         <div class="top-card" onclick="openModal('${p.id}','phone')">
-          <div class="img-wrap">${itemImgTag(p)}</div>
+          <div class="img-wrap">${itemImg(p)}</div>
           <div class="meta">
             <div class="t-name">${p.name}</div>
             <div class="t-price">desde ${fmtARS(p.mlListings[0].priceArs)}</div>
           </div>
-        </div>`
-        )
-        .join("");
+        </div>`).join("");
     }
 
     function renderSidebarBrands() {
       const phoneOrder = ["Huawei", "Motorola", "Apple", "Samsung", "Xiaomi", "Redmi", "POCO", "Vivo", "Google Pixel"];
       const nbOrder = ["Lenovo", "Samsung", "HP", "Acer", "Apple", "MSI", "Dell", "EXO", "ASUS", "Gigabyte"];
+      const logoFallback = "data:image/svg+xml;charset=utf-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><rect width="16" height="16" rx="3" fill="#e5e7eb"/></svg>');
 
-      const build = (list, type) =>
-        list
-          .map(
-            (b) => `
-        <button class="brand-btn ${state.type === type && state.brand === b ? "active" : ""}"
-                onclick="selectBrand('${b}','${type}')">
-          ${BRAND_LOGOS[b] || BRAND_LOGOS.default}
+      const build = (list, logos, type) => list.map((b) => `
+        <button class="brand-btn ${state.type === type && state.brand === b ? "active" : ""}" onclick="selectBrand('${b}','${type}')">
+          <img class="brand-logo-img" src="${logos[b] || logoFallback}" alt="${b}" onerror="this.onerror=null;this.src='${logoFallback}'" />
           <span>${b}</span>
-        </button>`
-          )
-          .join("");
+        </button>`).join("");
 
-      document.getElementById("phoneBrands").innerHTML = build(phoneOrder, "phone");
-      document.getElementById("nbBrands").innerHTML = build(nbOrder, "notebook");
+      document.getElementById("phoneBrands").innerHTML = build(phoneOrder, window.PHONE_LOGOS || {}, "phone");
+      document.getElementById("nbBrands").innerHTML = build(nbOrder, window.NB_LOGOS || {}, "notebook");
+    }
+
+    function showCatalog() {
+      document.getElementById("catalogPanel").classList.remove("hidden");
+      document.getElementById("comparePanel").classList.add("hidden");
     }
 
     window.selectBrand = function (brand, type) {
-      document.getElementById("catalogPanel").classList.remove("hidden");
-      document.getElementById("comparePanel").classList.add("hidden");
+      showCatalog();
       state.mode = "normal";
-      if (state.type === type && state.brand === brand) {
-        state.brand = "";
-      } else {
-        state.type = type;
-        state.brand = brand;
-        state.criteria = type === "phone" ? ["camara", "bateria"] : ["oficina", "bateria"];
-      }
+      state.type = type;
+      state.brand = state.brand === brand && state.type === type ? "" : brand;
+      state.criteria = type === "phone" ? ["camara", "bateria"] : ["oficina", "bateria"];
       state.page = 1;
       syncTabs();
       renderSidebarBrands();
       renderCriteria();
       renderCatalog();
-      document.getElementById("catalogPanel").scrollIntoView({ behavior: "smooth", block: "start" });
     };
 
     window.goHome = function () {
@@ -791,31 +322,27 @@
       state.search = "";
       state.page = 1;
       document.getElementById("globalSearch").value = "";
-      document.getElementById("catalogPanel").classList.remove("hidden");
+      document.getElementById("catalogPanel").classList.add("hidden");
       document.getElementById("comparePanel").classList.add("hidden");
       renderSidebarBrands();
-      renderCatalog();
       window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
     window.openFinder = function (type) {
-      document.getElementById("catalogPanel").classList.remove("hidden");
-      document.getElementById("comparePanel").classList.add("hidden");
+      showCatalog();
       state.type = type;
       state.mode = "normal";
       state.brand = "";
-      state.page = 1;
       state.criteria = type === "phone" ? ["camara", "bateria"] : ["oficina", "bateria"];
+      state.page = 1;
       syncTabs();
       renderSidebarBrands();
       renderCriteria();
       renderCatalog();
-      document.getElementById("catalogPanel").scrollIntoView({ behavior: "smooth" });
     };
 
     window.openSpecial = function (mode) {
-      document.getElementById("catalogPanel").classList.remove("hidden");
-      document.getElementById("comparePanel").classList.add("hidden");
+      showCatalog();
       state.mode = mode;
       state.type = "phone";
       state.brand = "";
@@ -824,14 +351,13 @@
       renderSidebarBrands();
       renderCriteria();
       renderCatalog();
-      document.getElementById("catalogPanel").scrollIntoView({ behavior: "smooth" });
     };
 
     window.switchCatalogType = function (type) {
       state.type = type;
       state.brand = "";
-      state.page = 1;
       state.criteria = type === "phone" ? ["camara", "bateria"] : ["oficina", "bateria"];
+      state.page = 1;
       syncTabs();
       renderSidebarBrands();
       renderCriteria();
@@ -839,41 +365,25 @@
     };
 
     function syncTabs() {
-      document.querySelectorAll("[data-type]").forEach((b) =>
-        b.classList.toggle("active", b.dataset.type === state.type)
-      );
-      document.querySelectorAll("[data-cmp]").forEach((b) =>
-        b.classList.toggle("active", b.dataset.cmp === state.cmpType)
-      );
+      document.querySelectorAll("[data-type]").forEach((b) => b.classList.toggle("active", b.dataset.type === state.type));
+      document.querySelectorAll("[data-cmp]").forEach((b) => b.classList.toggle("active", b.dataset.cmp === state.cmpType));
     }
 
     function renderCriteria() {
       const list = state.type === "phone" ? PHONE_CRITERIA : NB_CRITERIA;
-      document.getElementById("criteriaRow").innerHTML = list
-        .map(
-          (c) => `
-        <button class="crit-btn ${state.criteria.includes(c.key) ? "active" : ""}"
-                onclick="toggleCriterion('${c.key}')">${c.label}</button>`
-        )
-        .join("");
+      document.getElementById("criteriaRow").innerHTML = list.map((c) => `
+        <button class="crit-btn ${state.criteria.includes(c.key) ? "active" : ""}" onclick="toggleCriterion('${c.key}')">${c.label}</button>`).join("");
     }
 
     window.toggleCriterion = function (key) {
-      if (state.criteria.includes(key)) state.criteria = state.criteria.filter((k) => k !== key);
-      else state.criteria.push(key);
+      state.criteria = state.criteria.includes(key) ? state.criteria.filter((k) => k !== key) : [...state.criteria, key];
       state.page = 1;
       renderCriteria();
       renderCatalog();
     };
 
-    window.toggleFilters = function () {
-      document.getElementById("filterDrawer").classList.toggle("open");
-    };
-
-    window.resetPageAndRender = function () {
-      state.page = 1;
-      renderCatalog();
-    };
+    window.toggleFilters = () => document.getElementById("filterDrawer").classList.toggle("open");
+    window.resetPageAndRender = () => { state.page = 1; renderCatalog(); };
 
     function avgScore(item) {
       const keys = state.criteria.length ? state.criteria : Object.keys(item.scores);
@@ -890,9 +400,8 @@
       let list = src.filter((i) => {
         if (state.mode === "international") return i.international;
         if (state.mode === "refurbished") return i.refurbished;
-        return !i.international && !i.refurbished;
+        return true;
       });
-
       if (state.brand) list = list.filter((i) => i.brand === state.brand);
       if (q) list = list.filter((i) => i.name.toLowerCase().includes(q) || i.processor.toLowerCase().includes(q));
       list = list.filter((i) => i.mlListings[0].priceArs >= minP && i.mlListings[0].priceArs <= maxP);
@@ -901,94 +410,48 @@
       else if (sortBy === "priceDesc") list.sort((a, b) => b.mlListings[0].priceArs - a.mlListings[0].priceArs);
       else list.sort((a, b) => avgScore(b) - avgScore(a));
 
-      const modeLabel =
-        state.mode === "international"
-          ? "Internacional"
-          : state.mode === "refurbished"
-          ? "Reacondicionados"
-          : state.brand || (state.type === "phone" ? "Celulares" : "Notebooks");
-      document.getElementById("catalogTitle").textContent = `${modeLabel} (${list.length})`;
+      const title = state.mode === "international" ? "Internacional" : state.mode === "refurbished" ? "Reacondicionados" : state.brand || (state.type === "phone" ? "Celulares" : "Notebooks");
+      document.getElementById("catalogTitle").textContent = `${title} (${list.length})`;
 
       const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
       if (state.page > totalPages) state.page = totalPages;
       const pageItems = list.slice((state.page - 1) * PAGE_SIZE, state.page * PAGE_SIZE);
 
-      document.getElementById("catalogGrid").innerHTML = pageItems.length
-        ? pageItems
-            .map((item) => {
-              const specs =
-                item.type === "phone"
-                  ? `RAM: ${item.ramMin}–${item.ramMax} GB · Alm.: ${item.storageMin}–${item.storageMax} GB<br>${item.processor}`
-                  : `RAM: ${item.ramGb} GB · ${item.storageGb} GB ${item.storageType}<br>${item.processor} · ${item.batteryHours} hs`;
-              const keys = state.criteria.length ? state.criteria : Object.keys(item.scores).slice(0, 2);
-              const pills = keys
-                .map((k) => `<span class="score-pill">${k.toUpperCase()}: ${item.scores[k]}/100</span>`)
-                .join("");
-              return `
-              <div class="item-card" onclick="openModal('${item.id}','${item.type}')">
-                <div class="img-wrap">${itemImgTag(item)}</div>
-                <div class="body">
-                  <div class="title">${item.name}</div>
-                  <div class="price">${fmtARS(item.mlListings[0].priceArs)}</div>
-                  <div class="mini-specs">${specs}</div>
-                  <div class="score-pills">${pills}</div>
-                </div>
-              </div>`;
-            })
-            .join("")
-        : `<p style="color:var(--muted);font-size:0.9rem">No se encontraron equipos con esos filtros.</p>`;
+      document.getElementById("catalogGrid").innerHTML = pageItems.map((item) => {
+        const specs = item.type === "phone"
+          ? `RAM: ${item.ramMin}–${item.ramMax} GB · Alm.: ${item.storageMin}–${item.storageMax} GB<br>${item.processor}`
+          : `RAM: ${item.ramGb} GB · ${item.storageGb} GB ${item.storageType}<br>${item.processor} · ${item.batteryHours} hs`;
+        const pills = (state.criteria.length ? state.criteria : ["barato"]).map((k) => `<span class="score-pill">${k.toUpperCase()}: ${item.scores[k] || 0}/100</span>`).join("");
+        return `
+          <div class="item-card" onclick="openModal('${item.id}','${item.type}')">
+            <div class="img-wrap">${itemImg(item)}</div>
+            <div class="body">
+              <div class="title">${item.name}</div>
+              <div class="price">${fmtARS(item.mlListings[0].priceArs)}</div>
+              <div class="mini-specs">${specs}</div>
+              <div class="score-pills">${pills}</div>
+            </div>
+          </div>`;
+      }).join("");
 
-      document.getElementById("pager").innerHTML =
-        totalPages > 1
-          ? `
-        <button ${state.page === 1 ? "disabled" : ""} onclick="state.page--;renderCatalog()">Anterior</button>
-        <span style="font-size:0.85rem;font-weight:600">Página ${state.page} de ${totalPages}</span>
-        <button ${state.page === totalPages ? "disabled" : ""} onclick="state.page++;renderCatalog()">Siguiente</button>`
-          : "";
+      document.getElementById("pager").innerHTML = totalPages > 1
+        ? `<button ${state.page === 1 ? "disabled" : ""} onclick="state.page--;renderCatalog()">Anterior</button>
+           <span style="font-size:0.85rem;font-weight:600">Página ${state.page} de ${totalPages}</span>
+           <button ${state.page === totalPages ? "disabled" : ""} onclick="state.page++;renderCatalog()">Siguiente</button>`
+        : "";
     }
 
-    // Modal con características compactas + publicaciones de Mercado Libre ordenadas de menor a mayor
     window.openModal = function (id, type) {
       const item = (type === "phone" ? PHONES : NOTEBOOKS).find((x) => x.id === id);
       if (!item) return;
       const sortedMl = [...item.mlListings].sort((a, b) => a.priceArs - b.priceArs);
-
-      const specs =
-        type === "phone"
-          ? `
-          <div><b>RAM:</b> ${item.ramMin}–${item.ramMax} GB</div>
-          <div><b>Almacenamiento:</b> ${item.storageMin}–${item.storageMax} GB</div>
-          <div><b>Procesador:</b> ${item.processor}</div>
-          <div><b>Batería:</b> ${item.batteryMah} mAh (${item.charging})</div>
-          <div><b>Pantalla:</b> ${item.screen}</div>
-          <div><b>Cámara:</b> ${item.camera}</div>
-          <div><b>Extras:</b> ${item.extras}</div>
-          <div><b>Año:</b> ${item.year}</div>`
-          : `
-          <div><b>RAM:</b> ${item.ramGb} GB</div>
-          <div><b>Almacenamiento:</b> ${item.storageGb} GB ${item.storageType}</div>
-          <div><b>Procesador:</b> ${item.processor}</div>
-          <div><b>Batería:</b> ${item.batteryHours} horas</div>
-          <div><b>Pantalla:</b> ${item.screenDetail} (${item.screenType})</div>
-          <div><b>Extras:</b> ${item.extras}</div>
-          <div><b>Año:</b> ${item.year}</div>`;
-
-      const mlRows = sortedMl
-        .map(
-          (m) => `
-        <a class="ml-row" href="${m.url}" target="_blank" rel="noopener">
-          <div>
-            <div><b>${m.title}</b></div>
-            <div class="ml-meta">${m.seller} · ${m.installments}${m.freeShipping ? " · Envío gratis" : ""}</div>
-          </div>
-          <div class="ml-price">${fmtARS(m.priceArs)}</div>
-        </a>`
-        )
-        .join("");
+      const specs = type === "phone"
+        ? `<div><b>RAM:</b> ${item.ramMin}–${item.ramMax} GB</div><div><b>Almacenamiento:</b> ${item.storageMin}–${item.storageMax} GB</div><div><b>Procesador:</b> ${item.processor}</div><div><b>Batería:</b> ${item.batteryMah} mAh (${item.charging})</div><div><b>Pantalla:</b> ${item.screen}</div><div><b>Cámara:</b> ${item.camera}</div><div><b>Extras:</b> ${item.extras}</div><div><b>Año:</b> ${item.year}</div>`
+        : `<div><b>RAM:</b> ${item.ramGb} GB</div><div><b>Almacenamiento:</b> ${item.storageGb} GB ${item.storageType}</div><div><b>Procesador:</b> ${item.processor}</div><div><b>Batería:</b> ${item.batteryHours} horas</div><div><b>Pantalla:</b> ${item.screenDetail} (${item.screenType})</div><div><b>Extras:</b> ${item.extras}</div><div><b>Año:</b> ${item.year}</div>`;
 
       document.getElementById("modalContent").innerHTML = `
         <div class="modal-head">
-          <div class="img-wrap">${itemImgTag(item)}</div>
+          <div class="img-wrap">${itemImg(item)}</div>
           <div>
             <h2 style="font-size:1.25rem">${item.name}</h2>
             <div style="font-size:1.2rem;font-weight:800;margin-top:4px">Desde ${fmtARS(sortedMl[0].priceArs)}</div>
@@ -997,34 +460,35 @@
         </div>
         <div class="compact-specs">${specs}</div>
         <h3 style="font-size:0.96rem;margin-bottom:8px">Publicaciones en Mercado Libre (menor a mayor)</h3>
-        <div class="ml-list">${mlRows}</div>`;
+        <div class="ml-list">${sortedMl.map((m) => `
+          <a class="ml-row" href="${m.url}" target="_blank" rel="noopener">
+            <div><div><b>${m.title}</b></div><div class="ml-meta">${m.seller} · ${m.installments}${m.freeShipping ? " · Envío gratis" : ""}</div></div>
+            <div class="ml-price">${fmtARS(m.priceArs)}</div>
+          </a>`).join("")}</div>`;
       document.getElementById("modalBackdrop").classList.add("open");
     };
-    window.closeModal = function () {
-      document.getElementById("modalBackdrop").classList.remove("open");
-    };
+    window.closeModal = () => document.getElementById("modalBackdrop").classList.remove("open");
 
-    // Comparador monocromático con PRECIO
     const SCREEN_RANK = { OLED: 95, "Mini-LED": 90, IPS: 78, LCD: 62 };
-
     window.openComparator = function () {
       document.getElementById("catalogPanel").classList.add("hidden");
       document.getElementById("comparePanel").classList.remove("hidden");
       populateCompareSelects();
-      document.getElementById("comparePanel").scrollIntoView({ behavior: "smooth" });
     };
-
     window.switchCompareType = function (type) {
       state.cmpType = type;
       syncTabs();
       populateCompareSelects();
     };
+    window.toggleCompareCheap = function () {
+      state.cmpCheap = !state.cmpCheap;
+      document.getElementById("cmpCheapBtn").classList.toggle("active", state.cmpCheap);
+      drawCompare();
+    };
 
     function populateCompareSelects() {
       const list = state.cmpType === "phone" ? PHONES : NOTEBOOKS;
-      const opts = list
-        .map((i) => `<option value="${i.id}">${i.name} — ${fmtARS(i.mlListings[0].priceArs)}</option>`)
-        .join("");
+      const opts = list.map((i) => `<option value="${i.id}">${i.name} — ${fmtARS(i.mlListings[0].priceArs)}</option>`).join("");
       const a = document.getElementById("cmpA");
       const b = document.getElementById("cmpB");
       a.innerHTML = opts;
@@ -1041,34 +505,25 @@
 
       const pA = A.mlListings[0].priceArs;
       const pB = B.mlListings[0].priceArs;
-
-      let rows = [];
-      let winsA = [];
-      let winsB = [];
-      let sumA = 0;
-      let sumB = 0;
-
+      let rows = [], winsA = [], winsB = [], sumA = 0, sumB = 0;
       const add = (label, tA, tB, nA, nB) => {
-        sumA += nA;
-        sumB += nB;
+        sumA += nA; sumB += nB;
         let w = "Empate";
         if (nA > nB) { w = A.name; winsA.push(label); }
         else if (nB > nA) { w = B.name; winsB.push(label); }
         rows.push(`<tr><td><b>${label}</b></td><td>${tA}</td><td>${tB}</td><td>${w}</td></tr>`);
       };
 
-      // Precio: gana el más barato
-      add("Precio", fmtARS(pA), fmtARS(pB), 100 - pA / Math.max(pA, pB) * 100, 100 - pB / Math.max(pA, pB) * 100);
+      add("Precio", fmtARS(pA), fmtARS(pB), 100 - (pA / Math.max(pA, pB)) * 100, 100 - (pB / Math.max(pA, pB)) * 100);
+      if (state.cmpCheap) add("Barato", `${A.scores.barato}/100`, `${B.scores.barato}/100`, A.scores.barato, B.scores.barato);
 
       if (state.cmpType === "phone") {
         add("RAM", `${A.ramMin}–${A.ramMax} GB`, `${B.ramMin}–${B.ramMax} GB`, A.ramMax * 6, B.ramMax * 6);
         add("Almacenamiento", `${A.storageMin}–${A.storageMax} GB`, `${B.storageMin}–${B.storageMax} GB`, A.storageMax / 12, B.storageMax / 12);
-        add("Procesador", A.processor, B.processor, A.scores.gaming, B.scores.gaming);
         add("Batería", `${A.batteryMah} mAh`, `${B.batteryMah} mAh`, A.batteryMah / 65, B.batteryMah / 65);
         add("Cámara", `${A.scores.camara}/100`, `${B.scores.camara}/100`, A.scores.camara, B.scores.camara);
         add("Pantalla", `${A.scores.pantalla}/100`, `${B.scores.pantalla}/100`, A.scores.pantalla, B.scores.pantalla);
       } else {
-        // Regla notebooks: más almacenamiento HDD le gana igual en capacidad
         add("Almacenamiento", `${A.storageGb} GB ${A.storageType}`, `${B.storageGb} GB ${B.storageType}`, A.storageGb / 12, B.storageGb / 12);
         add("Procesador", A.processor, B.processor, (A.scores.oficina + A.scores.gaming) / 2, (B.scores.oficina + B.scores.gaming) / 2);
         add("Batería (horas)", `${A.batteryHours} hs`, `${B.batteryHours} hs`, A.batteryHours * 5, B.batteryHours * 5);
@@ -1091,24 +546,13 @@
     document.getElementById("globalSearch").addEventListener("input", (e) => {
       state.search = e.target.value;
       state.page = 1;
-      document.getElementById("catalogPanel").classList.remove("hidden");
-      document.getElementById("comparePanel").classList.add("hidden");
+      showCatalog();
       renderCatalog();
     });
 
-    window.initHome = function () {
-      renderTop5();
-      renderSidebarBrands();
-      renderCriteria();
-      renderCatalog();
-      populateCompareSelects();
-    };
-
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", window.initHome, { once: true });
-    } else {
-      window.initHome();
-    }
+    renderTop5();
+    renderSidebarBrands();
+    renderCriteria();
   </script>
 </body>
 </html>
