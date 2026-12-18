@@ -1,5 +1,6 @@
-// PHONE RADAR - CATALOGO DE CELULARES
-// 315 modelos
+// PHONE RADAR — CATÁLOGO DE CELULARES
+// Las especificaciones y los precios quedan vacíos hasta verificarlos.
+// Las fotografías deben guardarse en las rutas indicadas en cada objeto.
 
 const phoneCatalog = [
   ["Huawei",2023,"P60|P60 Pro|Mate X3|Nova 11|Nova 11 Pro|Nova 11 SE|Nova 12|Nova 12 Pro|Nova 12 Lite|Nova Y71|Nova Y72"],
@@ -54,10 +55,13 @@ window.phones = phoneCatalog.flatMap(([brand, year, models]) =>
     brand,
     name,
     year,
-    price: 0,
-    score: 0,
+    price: null,
+    score: null,
     ram: "",
     storage: "",
+    batteryMah: null,
+    processor: "",
+    camera: "",
     image: `img/phones/${phoneSlug(brand)}/${phoneSlug(name)}.webp`
   }))
 );
