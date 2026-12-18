@@ -1,4 +1,16 @@
 (() => {
+  const PHONE_LOGOS = {
+    Huawei: "img/logos/huawei.png",
+    Xiaomi: "img/logos/xiaomi.png",
+    Redmi: "img/logos/redmi.png",
+    POCO: "img/logos/poco.png",
+    Apple: "img/logos/apple.png",
+    Samsung: "img/logos/samsung.png",
+    Vivo: "img/logos/vivo.png",
+    Motorola: "img/logos/motorola.png",
+    "Google Pixel": "img/logos/google-pixel.png"
+  };
+
   const PHONE_GROUPS = {
     Huawei: [
       [2023, ["P60","P60 Pro","Mate X3","Nova 11","Nova 11 Pro","Nova 11 SE","Nova 12","Nova 12 Pro","Nova 12 Lite","Nova Y71","Nova Y72"]],
@@ -66,7 +78,7 @@
   ]);
 
   function slug(s) {
-    return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   }
 
   function makeMlListings(name, baseArs, brand) {
@@ -78,7 +90,7 @@
     ].sort((a, b) => a.priceArs - b.priceArs);
   }
 
-  function inferPhone(brand, model, year) {
+  function buildPhone(brand, model, year) {
     const m = model.toLowerCase();
     const isFlagship = /ultra|pro max|fold|pura|mate|xiaomi 1[3-7]|iphone 1[5-8] pro|s2[4-6]|edge [5-7]0 ultra|x[235]00|pixel (9|10|11) pro/.test(m);
     const isMid = /pro|plus|fe|edge|a5|a3|note 1[3-5] pro|f[6-9]|x[6-8]|v[3-7]0|g8|g7|9a|10a/.test(m);
@@ -91,19 +103,12 @@
     const storageMax = isFlagship ? 1024 : isMid ? 512 : 256;
     const batteryMah = brand === "Apple" ? (isFlagship ? 4400 : 3500) : /power/.test(m) ? 6000 : 5000;
 
-    const fullName =
-      m.startsWith(brand.toLowerCase()) ||
-      (brand === "Apple" && m.startsWith("iphone")) ||
-      (brand === "Samsung" && m.startsWith("galaxy")) ||
-      (brand === "Google Pixel" && m.startsWith("pixel")) ||
-      (brand === "Motorola" && m.startsWith("moto"))
-        ? model
-        : `${brand} ${model}`;
-
-    const displayName =
-      brand === "Samsung" && !m.startsWith("galaxy")
-        ? `Samsung Galaxy ${model}`
-        : fullName;
+    let displayName = model;
+    if (brand === "Samsung" && !m.startsWith("galaxy")) displayName = `Samsung Galaxy ${model}`;
+    else if (brand === "Apple" && !m.startsWith("iphone")) displayName = `Apple ${model}`;
+    else if (brand === "Motorola" && !m.startsWith("moto")) displayName = `Motorola ${model}`;
+    else if (brand === "Google Pixel" && !m.startsWith("google")) displayName = `Google ${model}`;
+    else if (!m.startsWith(brand.toLowerCase())) displayName = `${brand} ${model}`;
 
     const id = `ph-${slug(brand)}-${slug(model)}`;
     const international = brand === "Huawei" || brand === "Google Pixel";
@@ -111,7 +116,7 @@
 
     const processor =
       brand === "Apple"
-        ? "Apple A-Series Bionic/Pro"
+        ? "Apple A-Series Bionic / Pro"
         : brand === "Google Pixel"
         ? "Google Tensor"
         : isFlagship
@@ -124,6 +129,7 @@
       id,
       type: "phone",
       brand,
+      brandLogo: PHONE_LOGOS[brand] || "",
       model,
       name: displayName,
       year,
@@ -147,9 +153,11 @@
         gaming: isFlagship ? 94 : isMid ? 80 : 62,
         basicas: isFlagship ? 98 : isMid ? 91 : 78,
         comodidad: /mini|se|14$|15$|16$|pixel 9$|pixel 10$/.test(m) ? 95 : 85,
-        pantalla: isFlagship ? 96 : isMid ? 88 : 70
+        pantalla: isFlagship ? 96 : isMid ? 88 : 70,
+        barato: isBudget ? 95 : isMid ? 72 : 35
       },
       image: `img/phones/${id}.png`,
+      searchPhotoQuery: `${displayName} official png`,
       mlListings: makeMlListings(displayName, priceArs, brand)
     };
   }
@@ -157,9 +165,10 @@
   const PHONES = [];
   Object.entries(PHONE_GROUPS).forEach(([brand, years]) => {
     years.forEach(([year, models]) => {
-      models.forEach((model) => PHONES.push(inferPhone(brand, model, year)));
+      models.forEach((model) => PHONES.push(buildPhone(brand, model, year)));
     });
   });
 
+  window.PHONE_LOGOS = PHONE_LOGOS;
   window.PHONES = PHONES;
 })();
